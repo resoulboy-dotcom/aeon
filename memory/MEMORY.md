@@ -21,8 +21,10 @@
 |-------|------|-------|
 
 ## Lessons Learned
-- (none yet - durable lessons from runs get promoted here by `memory-flush` / `reflect`)
+- Telegram delivery: the root `./notify` shim posts directly with `parse_mode: Markdown` and swallows errors (`|| true`) — a body with malformed Markdown can fail silently. Send plain text when in doubt; verify once with a `node -e` fetch if it matters.
+- Which keys are wired can only be read from the run's env (`node -e` on `process.env`); `gh api .../actions/secrets` is 403 for the actions bot. See [environment](/memory/topics/environment.md).
 
 ## Next Priorities
-- Configure notification channels (Telegram, Discord, or Slack)
-- Run a first skill (`heartbeat` is on by default), then enable a few more
+- Configure notification channels: Telegram is the only live one (verified 2026-12-05); Discord/Slack unset.
+- `VERCEL_TOKEN` unset → `deploy-prototype` builds but never deploys live. `GH_GLOBAL` unset → no cross-repo/cross-instance work.
+- Operator has been told coding is available (3 paths); waiting on a first concrete brief.
