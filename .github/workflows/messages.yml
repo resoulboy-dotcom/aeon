@@ -571,6 +571,7 @@ jobs:
           OTEL_SERVICE_NAME: ${{ vars.OTEL_SERVICE_NAME }}
           GITHUB_TOKEN: ${{ secrets.GH_GLOBAL || secrets.GITHUB_TOKEN }}
           GH_TOKEN: ${{ secrets.GH_GLOBAL || secrets.GITHUB_TOKEN }}
+          MSG_TIMEOUT: ${{ vars.MSG_TIMEOUT }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
@@ -759,7 +760,10 @@ jobs:
           # notify. run-harness applies its OS sandbox only to read-only runs, so
           # there is nothing to opt out of here.
           RH="${GITHUB_WORKSPACE}/harness-adapter/run-harness"
-          RH_ARGS=(--mode write --allowed-tools "$ALLOWED" --timeout 600)
+          # MSG_TIMEOUT (repo variable, seconds) bounds the conversational run;
+          # default 1500s (25 min) fits heavy asks under the job's 30-min cap.
+          # The old hard-coded 600s silently killed detailed-summary requests.
+          RH_ARGS=(--mode write --allowed-tools "$ALLOWED" --timeout "${MSG_TIMEOUT:-1500}")
           # Pass --mcp-config only when the preflight actually ENABLED MCP (every
           # referenced ${VAR} resolved) — MCP_FLAGS doubles as that gate.
           # run-harness re-expands the config and translates it per harness; the
@@ -797,6 +801,14 @@ jobs:
             # common case.
             tail -c 4000 "$HARNESS_ERR" >&2 || true
             echo "::error::$HARNESS harness failed: $(tail -c 400 "$HARNESS_ERR" | tr '\n' ' ')"
+            # Fail soft: never leave the operator without a reply. When a
+            # conversational run dies (timeout, cascade exhausted), send a short
+            # Telegram notice through the bot directly BEFORE failing the step.
+            if [ -n "${TELEGRAM_BOT_TOKEN:-}" ] && [ -n "${TELEGRAM_CHAT_ID:-}" ]; then
+              curl -sf -m 20 -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+                -H "Content-Type: application/json" \
+                -d "$(jq -n --arg chat "$TELEGRAM_CHAT_ID" --arg txt "⚠️ Run échoué (timeout ou gateway indisponible). Renvoie ta demande, découpe-la, ou lance un skill dédié (ex. run:digest)." '{chat_id: $chat, text: $txt}')" >/dev/null || true
+            fi
             exit 1
           fi
           # run-harness diagnostics are the only signal when a harness degrades but
