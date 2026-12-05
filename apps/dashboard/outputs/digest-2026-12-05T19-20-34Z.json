@@ -1,0 +1,270 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "Daily Digest - 2026-12-05",
+        "description": "Daily Digest - 2026-12-05"
+      },
+      "children": [
+        "main"
+      ]
+    },
+    "main": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "lg"
+      },
+      "children": [
+        "title",
+        "tldr",
+        "sep1",
+        "item1Heading",
+        "item1Body",
+        "item1Why",
+        "item1Link",
+        "sep2",
+        "item2Heading",
+        "item2Body",
+        "item2Stat",
+        "item2Why",
+        "item2Link",
+        "sep3",
+        "item3Heading",
+        "item3Body",
+        "item3Why",
+        "item3Link",
+        "sep4",
+        "item4Heading",
+        "item4Body",
+        "item4Why",
+        "item4Link",
+        "sep5",
+        "item5Heading",
+        "item5Body",
+        "item5Why",
+        "item5Link",
+        "sep6",
+        "alsoHeading",
+        "alsoStory"
+      ]
+    },
+    "title": {
+      "type": "Heading",
+      "props": {
+        "text": "Daily Digest - 2026-12-05",
+        "level": "h1"
+      }
+    },
+    "tldr": {
+      "type": "Text",
+      "props": {
+        "text": "TL;DR: Anthropic and OpenAI found real flaws in internet cryptography and pulled their own post-quantum migrations forward to H1 2027, the week Bitcoin's slide forced the first public-company margin call of the cycle.",
+        "variant": "lead"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "item1Heading": {
+      "type": "Heading",
+      "props": {
+        "text": "1. Anthropic and OpenAI jointly disclose flaws in internet cryptography",
+        "level": "h3"
+      }
+    },
+    "item1Body": {
+      "type": "Text",
+      "props": {
+        "text": "Testing unreleased models, researchers at both labs independently found mathematical flaws in crypto protecting the internet. Pre-existing, not AI-caused, and not affecting NIST's post-quantum standards. Both moved their own migrations to H1 2027.",
+        "variant": "body"
+      }
+    },
+    "item1Why": {
+      "type": "Text",
+      "props": {
+        "text": "Why it matters: the NSA cited the findings in its Dec 2 post-quantum advisory, so a multi-year migration plan is now behind two labs' own schedules.",
+        "variant": "muted"
+      }
+    },
+    "item1Link": {
+      "type": "Link",
+      "props": {
+        "label": "anthropic.com/news/joint-statement-cryptography",
+        "href": "https://www.anthropic.com/news/joint-statement-cryptography"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "item2Heading": {
+      "type": "Heading",
+      "props": {
+        "text": "2. Trump Media moves $25M to cover margin call on Bitcoin-backed loan",
+        "level": "h3"
+      }
+    },
+    "item2Body": {
+      "type": "Text",
+      "props": {
+        "text": "TMTG borrowed $450M against BTC on Nov 29-30 ($250M Coinbase Credit at 70% LTV, $200M Blockchain.com at 74% LTV, 8.15%) to retire $883.5M of convertible notes. BTC at $43,282, -12.2% in 24h, pushed the facility near liquidation.",
+        "variant": "body"
+      }
+    },
+    "item2Stat": {
+      "type": "Stat",
+      "props": {
+        "label": "BTC",
+        "value": "$43,282",
+        "delta": "-12.2% (24h)",
+        "trend": "down"
+      }
+    },
+    "item2Why": {
+      "type": "Text",
+      "props": {
+        "text": "Why it matters: first public-company margin call of this drawdown; the top-up is the template other leveraged treasuries follow or fail at.",
+        "variant": "muted"
+      }
+    },
+    "item2Link": {
+      "type": "Link",
+      "props": {
+        "label": "cointelegraph.com/news/trump-media-transfers-25m-to-cover-margin-call-on-bitcoin-backed-loan-report",
+        "href": "https://cointelegraph.com/news/trump-media-transfers-25m-to-cover-margin-call-on-bitcoin-backed-loan-report"
+      }
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "item3Heading": {
+      "type": "Heading",
+      "props": {
+        "text": "3. Metaplanet drops 100K BTC target, will sell up to 15% for buybacks",
+        "level": "h3"
+      }
+    },
+    "item3Body": {
+      "type": "Text",
+      "props": {
+        "text": "The Tokyo treasury firm scrapped its year-end accumulation goal on Dec 4 and now permits staged Bitcoin sales to repurchase shares. It retired 108.7M shares by Nov 30.",
+        "variant": "body"
+      }
+    },
+    "item3Why": {
+      "type": "Text",
+      "props": {
+        "text": "Why it matters: the playbook is inverting from accumulate-max to per-share accretion - NAV discounts now force sellers, not buyers.",
+        "variant": "muted"
+      }
+    },
+    "item3Link": {
+      "type": "Link",
+      "props": {
+        "label": "cointelegraph.com/news/why-metaplanet-might-sell-bitcoin-to-buy-back-its-stock",
+        "href": "https://cointelegraph.com/news/why-metaplanet-might-sell-bitcoin-to-buy-back-its-stock"
+      }
+    },
+    "sep4": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "item4Heading": {
+      "type": "Heading",
+      "props": {
+        "text": "4. Mistral rebrands Le Chat as Vibe, folding in a coding agent",
+        "level": "h3"
+      }
+    },
+    "item4Body": {
+      "type": "Text",
+      "props": {
+        "text": "Assistant and coding agent merged into one product: repo-wide edits, overnight async runs, 100+ connectors, MCP. Pro is $14.99/mo on web, macOS, iOS, Android, CLI and VS Code.",
+        "variant": "body"
+      }
+    },
+    "item4Why": {
+      "type": "Text",
+      "props": {
+        "text": "Why it matters: a European, self-hostable coding agent against Claude Code and Cursor at roughly half the price.",
+        "variant": "muted"
+      }
+    },
+    "item4Link": {
+      "type": "Link",
+      "props": {
+        "label": "mistral.ai/products/vibe",
+        "href": "https://mistral.ai/products/vibe/"
+      }
+    },
+    "sep5": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "item5Heading": {
+      "type": "Heading",
+      "props": {
+        "text": "5. Google Play Integrity locks custom ROMs out of everyday apps",
+        "level": "h3"
+      }
+    },
+    "item5Body": {
+      "type": "Text",
+      "props": {
+        "text": "Apps enforcing MEETS_DEVICE_INTEGRITY run only on Google-certified Android 13+. Volkswagen told GrapheneOS users its app no longer controls their cars; the EU Digital Identity Wallet enforces the same check.",
+        "variant": "body"
+      }
+    },
+    "item5Why": {
+      "type": "Text",
+      "props": {
+        "text": "Why it matters: attestation is the de facto gate on mobile OS choice now; the workaround is a certified device or an iPhone.",
+        "variant": "muted"
+      }
+    },
+    "item5Link": {
+      "type": "Link",
+      "props": {
+        "label": "consumerrights.wiki/w/Google_Play_Integrity_locks_out_alternative_operating_systems",
+        "href": "https://consumerrights.wiki/w/Google_Play_Integrity_locks_out_alternative_operating_systems"
+      }
+    },
+    "sep6": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "alsoHeading": {
+      "type": "Heading",
+      "props": {
+        "text": "Also",
+        "level": "h3"
+      }
+    },
+    "alsoStory": {
+      "type": "StoryLink",
+      "props": {
+        "title": "TSMC adds $100B to Arizona, commitment now $265B",
+        "href": "https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/",
+        "source": "TechCrunch"
+      }
+    }
+  }
+}

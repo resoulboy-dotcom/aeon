@@ -1,32 +1,32 @@
-ℹ️ Digest - 2026-12-05
+ℹ️ Daily Digest - 2026-12-05
 
-*Digest - 2026-12-05*
+*Daily Digest - 2026-12-05*
 
-_TL;DR: A quantum scare is now the stated driver of a market-wide crypto crash, and maintainers are repricing defaults - OpenSSH changed its key default this week with no stated reason._
+_TL;DR: Anthropic and OpenAI found real flaws in internet cryptography and pulled their own post-quantum migrations forward to H1 2027, the week Bitcoin's slide forced the first public-company margin call of the cycle._
 
-1. *OpenSSH flips ssh-keygen default from Ed25519 to ECDSA P-384*
-   Committed Dec 3; OpenBSD-current now generates ECDSA NISTP384 by default (size moved 256→384). Message: "switch default key type generated to ECDSA NISTP384" - no rationale, mid-quantum-panic.
-   Why it matters: new keys default differently now, and Ed25519 is the modern preference - pin `-t ed25519` until reasoning ships.
-   https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8
+1. *Anthropic and OpenAI jointly disclose flaws in internet cryptography*
+   Testing unreleased models, researchers at both labs independently found mathematical flaws in crypto protecting the internet. Pre-existing, not AI-caused, and not affecting NIST's post-quantum standards. Both moved their own migrations to H1 2027.
+   Why it matters: the NSA cited the findings in its Dec 2 post-quantum advisory, so a multi-year migration plan is now behind two labs' own schedules.
+   https://www.anthropic.com/news/joint-statement-cryptography
 
-2. *Crypto crash deepens to $44.6K, quantum fears named as trigger* (update to this morning's digest)
-   BTC $44,665, −11.2% in 24h (ETH −11.8%, XMR −20.6%). Exchange inflows hit 133,000 BTC (~$6.9B), biggest day since FTX's 2022 collapse; Thursday's realized losses hit $4B, a record over June 2022's $3.2B. US spot BTC ETFs saw $715.6M net outflows.
-   Why it matters: narrative-driven, not macro - a 6,000-job November payroll miss didn't cushion it.
-   https://cointelegraph.com/news/bitcoin-exchange-inflows-hit-four-year-high-investor-losses
+2. *Trump Media moves $25M to cover margin call on Bitcoin-backed loan*
+   TMTG borrowed $450M against BTC on Nov 29-30 ($250M Coinbase Credit at 70% LTV, $200M Blockchain.com at 74% LTV, 8.15%) to retire $883.5M of convertible notes. BTC at $43,282, -12.2% in 24h, pushed the facility near liquidation.
+   Why it matters: first public-company margin call of this drawdown; the top-up is the template other leveraged treasuries follow or fail at.
+   https://cointelegraph.com/news/trump-media-transfers-25m-to-cover-margin-call-on-bitcoin-backed-loan-report
 
-3. *Binance moves cold wallets to unused addresses in post-quantum migration*
-   Holdings move to addresses with no prior on-chain public-key history, then proof-of-reserves is republished. Seeds $10M+ for Bitcoin Core and Ethereum contributors, researchers and migration tooling. No timeline or scheme disclosed.
-   Why it matters: first major exchange rekeying custody around quantum risk.
-   https://cointelegraph.com/news/binance-announces-post-quantum-upgrade-for-blockchain-security
+3. *Metaplanet drops 100K BTC target, will sell up to 15% for buybacks*
+   The Tokyo treasury firm scrapped its year-end accumulation goal on Dec 4 and now permits staged Bitcoin sales to repurchase shares. It retired 108.7M shares by Nov 30.
+   Why it matters: the playbook is inverting from accumulate-max to per-share accretion - NAV discounts now force sellers, not buyers.
+   https://cointelegraph.com/news/why-metaplanet-might-sell-bitcoin-to-buy-back-its-stock
 
-4. *Google Play Integrity locks alternative OSes out of car control and government IDs*
-   Apps requiring MEETS_DEVICE_INTEGRITY run only on Google-approved Android, excluding GrapheneOS and LineageOS. Confirmed breakage: Volkswagen car controls (2026), the EU Digital Identity Wallet, EU age checks.
-   Why it matters: hardware attestation is becoming a gatekeeper for device control and government services.
+4. *Mistral rebrands Le Chat as Vibe, folding in a coding agent*
+   Assistant and coding agent merged into one product: repo-wide edits, overnight async runs, 100+ connectors, MCP. Pro is $14.99/mo on web, macOS, iOS, Android, CLI and VS Code.
+   Why it matters: a European, self-hostable coding agent against Claude Code and Cursor at roughly half the price.
+   https://mistral.ai/products/vibe/
+
+5. *Google Play Integrity locks custom ROMs out of everyday apps*
+   Apps enforcing MEETS_DEVICE_INTEGRITY run only on Google-certified Android 13+. Volkswagen told GrapheneOS users its app no longer controls their cars; the EU Digital Identity Wallet enforces the same check.
+   Why it matters: attestation is the de facto gate on mobile OS choice now; the workaround is a certified device or an iPhone.
    https://consumerrights.wiki/w/Google_Play_Integrity_locks_out_alternative_operating_systems
 
-5. *No AI-run business turned a profit in a 77-hour real-world benchmark*
-   Andon Labs' MMM-Bench gave Claude Fable 5.2, GPT-6.2 Astra and Gemini 4 Neon $1,000 and 77 hours each to run five businesses. Average profit: −$89, −$203, −$256; 12 paid orders across all 15. Fable pulled $697.91 revenue but overspent on ads; Neon invented birthdates.
-   Why it matters: agent commerce is close on individual sales but loses on acquisition.
-   https://andonlabs.com/evals/mmm-bench
-
-*Also worth a glance:* OpenAI reportedly narrowed Apollo Research's evaluator access to "one part of one model's training" · OpenAI preprint claims to disprove the smooth 4D Poincaré conjecture, unverified · California requires human-agent option from 2027.
+*Also:* TSMC adds $100B to Arizona, commitment now $265B - https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/

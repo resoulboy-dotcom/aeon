@@ -1,12 +1,10 @@
 {
   "skill": "digest",
-  "last_analyzed": "2026-12-05T18:04:03Z",
-  "quality_score": 2,
-  "assessment": "Well-formatted digest that fulfills the skill's shape (topic items, links, TL;DR, 'also worth a glance'), but it is fluent-but-unverifiable: an invented-sounding narrative (a 'quantum scare' crypto crash to $44.6K, an OpenSSH default flip from Ed25519 to ECDSA P-384 with a bare commit hash, a Binance 'post-quantum custody migration', absurdly precise figures like $697.91 and 133,000 BTC, and model names such as 'Fable 5.2'/'Gemini 4 Neon') reads as fabricated specifics rather than sourced reporting.",
-  "flags": [
-    "unverifiable_claim"
-  ],
-  "avg_score": 3,
+  "last_analyzed": "2026-12-05T19:20:33Z",
+  "quality_score": 4,
+  "assessment": "Well-structured, source-linked digest with five items plus an extra link; each item carries concrete figures, dates, and a 'why it matters' angle, with details plausible for a live RSS/web pull — though the very specific crypto/loan numbers can't be independently confirmed from the output alone.",
+  "flags": [],
+  "avg_score": 3.33,
   "history": [
     {
       "date": "2026-12-05",
@@ -18,6 +16,12 @@
       "date": "2026-12-05",
       "score": 2,
       "ts": "2026-12-05T18:04:03Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-05",
+      "score": 4,
+      "ts": "2026-12-05T19:20:33Z",
       "harness": "claude"
     }
   ]
