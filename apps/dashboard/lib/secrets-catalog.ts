@@ -92,7 +92,7 @@ export const BUILTIN_SECRETS: Omit<Secret, 'isSet'>[] = [
     name: 'HMS_API_KEY',
     group: 'Core',
     description:
-      "Relais 100milionseek (gratuit, OpenAI-compatible) - routes Claude Code through the hms gateway sidecar. Optional repo variables: HMS_MODEL (default deepseek-v4.1-flash-free), HMS_BASE_URL.",
+      'Relais 100milionseek (gratuit, OpenAI-compatible) - routes Claude Code through the hms gateway sidecar. Optional repo variables: HMS_MODEL (default deepseek-v4.1-flash-free), HMS_BASE_URL.',
   },
   {
     name: 'UNOROUTER_API_KEY',
