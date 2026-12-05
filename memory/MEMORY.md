@@ -24,6 +24,11 @@
 - Telegram delivery: the root `./notify` shim posts directly with `parse_mode: Markdown` and swallows errors (`|| true`) — a body with malformed Markdown can fail silently. Send plain text when in doubt; verify once with a `node -e` fetch if it matters.
 - Which keys are wired can only be read from the run's env (`node -e` on `process.env`); `gh api .../actions/secrets` is 403 for the actions bot. See [environment](/memory/topics/environment.md).
 
+## Active Topics
+- [Camoufox (stealth browser)](/memory/topics/camofox.md) — asked 2026-12-05; integrable via remote camofox-browser REST (`./secretcurl`) or HTTP MCP; needs a host. Awaiting operator's hosting choice.
+- [Environment & integrations](/memory/topics/environment.md) — keys wired for this instance
+- [Coding capabilities](/memory/topics/coding-capabilities.md)
+
 ## Next Priorities
 - Configure notification channels: Telegram is the only live one (verified 2026-12-05); Discord/Slack unset.
 - `VERCEL_TOKEN` unset → `deploy-prototype` builds but never deploys live. `GH_GLOBAL` unset → no cross-repo/cross-instance work.
