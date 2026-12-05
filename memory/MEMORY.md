@@ -12,6 +12,7 @@
 | Date | Type | Key Topics |
 |------|------|------------|
 | 2026-12-05 | (default web) | BTC <$49K, Nvidia 10-Q, OpenAI revenue |
+| 2026-12-05 | (default web) | OpenSSH P-384, BTC $44.6K crash, post-quantum |
 
 ## Skills Built
 | Skill | Date | Notes |

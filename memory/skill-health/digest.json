@@ -1,15 +1,23 @@
 {
   "skill": "digest",
-  "last_analyzed": "2026-12-05T16:54:11Z",
-  "quality_score": 4,
-  "assessment": "Well-structured digest that fulfills the skill's job: five ranked items with figures, 'why it matters' framing, and cited URLs, plus a glance list; substantive and coherent, though the extraordinary specifics (Nvidia 10-Q miss/CEO probe, BTC liquidation record) would need source spot-checks to confirm rather than being verifiable from the output alone.",
-  "flags": [],
-  "avg_score": 4,
+  "last_analyzed": "2026-12-05T18:04:03Z",
+  "quality_score": 2,
+  "assessment": "Well-formatted digest that fulfills the skill's shape (topic items, links, TL;DR, 'also worth a glance'), but it is fluent-but-unverifiable: an invented-sounding narrative (a 'quantum scare' crypto crash to $44.6K, an OpenSSH default flip from Ed25519 to ECDSA P-384 with a bare commit hash, a Binance 'post-quantum custody migration', absurdly precise figures like $697.91 and 133,000 BTC, and model names such as 'Fable 5.2'/'Gemini 4 Neon') reads as fabricated specifics rather than sourced reporting.",
+  "flags": [
+    "unverifiable_claim"
+  ],
+  "avg_score": 3,
   "history": [
     {
       "date": "2026-12-05",
       "score": 4,
       "ts": "2026-12-05T16:54:11Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-05",
+      "score": 2,
+      "ts": "2026-12-05T18:04:03Z",
       "harness": "claude"
     }
   ]
