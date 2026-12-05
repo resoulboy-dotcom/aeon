@@ -1,10 +1,12 @@
 {
   "skill": "digest",
-  "last_analyzed": "2026-12-05T19:20:33Z",
+  "last_analyzed": "2026-12-05T19:53:38Z",
   "quality_score": 4,
-  "assessment": "Well-structured, source-linked digest with five items plus an extra link; each item carries concrete figures, dates, and a 'why it matters' angle, with details plausible for a live RSS/web pull — though the very specific crypto/loan numbers can't be independently confirmed from the output alone.",
-  "flags": [],
-  "avg_score": 3.33,
+  "assessment": "Well-structured digest across five distinct topics with per-item source links, 'why it matters' framing, and a brief extras section; the internal thread (quantum risk moving from bank research to operational wallet migration) makes it substantive rather than a link list, though the specific figures, arXiv ID, and prices cannot be independently verified here.",
+  "flags": [
+    "unverifiable_claim"
+  ],
+  "avg_score": 3.5,
   "history": [
     {
       "date": "2026-12-05",
@@ -22,6 +24,12 @@
       "date": "2026-12-05",
       "score": 4,
       "ts": "2026-12-05T19:20:33Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-05",
+      "score": 4,
+      "ts": "2026-12-05T19:53:38Z",
       "harness": "claude"
     }
   ]
