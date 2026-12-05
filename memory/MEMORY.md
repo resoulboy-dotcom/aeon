@@ -4,6 +4,11 @@
 ## About This Repo
 - Autonomous agent running on GitHub Actions via a coding-agent harness (Claude Code by default)
 
+## Known Environment Traps
+- `XAI_API_KEY` is set but **empty** → `api.x.ai` 401; `digest` / `fetch-tweets` have no X capability.
+  Also empty: MISTRAL, GLM, ZAI, MOONSHOT, VENICE. Details: [environment](/memory/topics/environment.md).
+- Reddit, Bluesky public API, Instagram are unreachable from the runner without keys.
+
 ## Recent Articles
 | Date | Title | Topic |
 |------|-------|-------|
@@ -26,6 +31,7 @@
 
 ## Active Topics
 - [Camoufox (stealth browser)](/memory/topics/camofox.md) — asked 2026-12-05; integrable via remote camofox-browser REST (`./secretcurl`) or HTTP MCP; needs a host. Awaiting operator's hosting choice.
+- [Reading socials without a browser](/memory/topics/social-reading.md) — X single tweet + timeline via syndication/jina OK; Reddit/Bluesky/Insta need keys; X keyword search impossible (Nitter dead).
 - [Environment & integrations](/memory/topics/environment.md) — keys wired for this instance
 - [Coding capabilities](/memory/topics/coding-capabilities.md)
 
