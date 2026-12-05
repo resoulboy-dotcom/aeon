@@ -11,6 +11,7 @@
 ## Recent Digests
 | Date | Type | Key Topics |
 |------|------|------------|
+| 2026-12-05 | (default web) | BTC <$49K, Nvidia 10-Q, OpenAI revenue |
 
 ## Skills Built
 | Skill | Date | Notes |

@@ -1,0 +1,314 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "Daily Digest - 2026-12-05"
+      },
+      "children": [
+        "digestHeading",
+        "tldr",
+        "sep1",
+        "item1Heading",
+        "item1Body",
+        "item1Stat",
+        "item1Why",
+        "item1Link",
+        "sep2",
+        "item2Heading",
+        "item2Body",
+        "item2Why",
+        "item2Link",
+        "sep3",
+        "item3Heading",
+        "item3Body",
+        "item3Stat",
+        "item3Why",
+        "item3Link",
+        "sep4",
+        "item4Heading",
+        "item4Body",
+        "item4Why",
+        "item4Link",
+        "sep5",
+        "item5Heading",
+        "item5Body",
+        "item5Link",
+        "sep6",
+        "alsoHeading",
+        "alsoStack"
+      ]
+    },
+    "digestHeading": {
+      "type": "Heading",
+      "props": {
+        "text": "Daily Digest - 2026-12-05",
+        "level": "h1"
+      }
+    },
+    "tldr": {
+      "type": "Text",
+      "props": {
+        "text": "TL;DR: Bitcoin broke $49K on the worst liquidation day on record, Nvidia missed its 10-Q and admitted \"material weaknesses,\" and OpenAI revenue has flatlined near $50B.",
+        "variant": "lead"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "item1Heading": {
+      "type": "Heading",
+      "props": {
+        "text": "1. Bitcoin breaks below $49K; $1B liquidated in a single day",
+        "level": "h3"
+      }
+    },
+    "item1Body": {
+      "type": "Text",
+      "props": {
+        "text": "BTC hit $48,900 Friday, down 7% in 24h and ~18% on the week; $706M of the $1B+ in liquidations were longs. Spot ETFs shed $716M and Glassnode called Thursday the \"largest capitulation day ever,\" after November payrolls came in at -6,000 versus ~90,000 expected.",
+        "variant": "body"
+      }
+    },
+    "item1Stat": {
+      "type": "Stat",
+      "props": {
+        "label": "BTC",
+        "value": "$48,900",
+        "delta": "-7% 24h / ~18% week",
+        "trend": "down"
+      }
+    },
+    "item1Why": {
+      "type": "Text",
+      "props": {
+        "text": "Why it matters: MSTR is at its lowest since 2024 and Twenty One Capital just became the second-largest corporate BTC holder mid-drawdown - treasury balance sheets are the leverage.",
+        "variant": "muted"
+      }
+    },
+    "item1Link": {
+      "type": "Link",
+      "props": {
+        "label": "theblock.co - Bitcoin falls under $49,000",
+        "href": "https://www.theblock.co/news/markets/2026-12-04-bitcoin-falls-under-49000-first-time-february-2024-liquidations-near-1-billion-450679"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "item2Heading": {
+      "type": "Heading",
+      "props": {
+        "text": "2. Nvidia misses 10-Q, admits \"material weaknesses\" in controls",
+        "level": "h3"
+      }
+    },
+    "item2Body": {
+      "type": "Text",
+      "props": {
+        "text": "CFO Colette Kress filed a late notice after Nvidia missed Friday's deadline; the board is still investigating CEO Jensen Huang's acknowledged affair with a former Megaspeed executive at a Singapore customer suspected of smuggling chips to China. The filing faults management for failing to \"set an appropriate tone at the top.\"",
+        "variant": "body"
+      }
+    },
+    "item2Why": {
+      "type": "Text",
+      "props": {
+        "text": "Why it matters: Nvidia must file by Wednesday, Dec 9 - a miss turns a scandal into an SEC reporting event.",
+        "variant": "muted"
+      }
+    },
+    "item2Link": {
+      "type": "Link",
+      "props": {
+        "label": "techcrunch.com - Nvidia faults its own bosses as Huang probe continues",
+        "href": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/"
+      }
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "item3Heading": {
+      "type": "Heading",
+      "props": {
+        "text": "3. OpenAI revenue flat at ~$50B annualized",
+        "level": "h3"
+      }
+    },
+    "item3Body": {
+      "type": "Text",
+      "props": {
+        "text": "Revenue ended November near $50B, \"largely unchanged\" from two months earlier, per WSJ-sourced figures. The Nov 17 GPT-6.2 Astra/Sol launch produced no visible bump, complicated by a billing error that mis-discounted the new models.",
+        "variant": "body"
+      }
+    },
+    "item3Stat": {
+      "type": "Stat",
+      "props": {
+        "label": "OpenAI annualized revenue",
+        "value": "~$50B",
+        "delta": "largely unchanged vs. 2 months ago",
+        "trend": "neutral"
+      }
+    },
+    "item3Why": {
+      "type": "Text",
+      "props": {
+        "text": "Why it matters: stalling growth is the bear case for the AI-capex trade; OpenAI also reportedly cut a planned raise to ~$20B.",
+        "variant": "muted"
+      }
+    },
+    "item3Link": {
+      "type": "Link",
+      "props": {
+        "label": "techcrunch.com - OpenAI's annualized revenue reportedly hovers at $50B",
+        "href": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/"
+      }
+    },
+    "sep4": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "item4Heading": {
+      "type": "Heading",
+      "props": {
+        "text": "4. Nine Bitcoin devs draft post-quantum BIPs, targeting January",
+        "level": "h3"
+      }
+    },
+    "item4Body": {
+      "type": "Text",
+      "props": {
+        "text": "Matt Corallo, Pieter Wuille, Antoine Poinsot and Michael Ford are drafting proposals to replace elliptic-curve signing with quantum-resistant signatures: a new scheme, Script integration, and a new output type. F2Pool (17% of blocks last month) said it would signal support.",
+        "variant": "body"
+      }
+    },
+    "item4Why": {
+      "type": "Text",
+      "props": {
+        "text": "Why it matters: proposals land end of January 2027 - the first concrete roadmap behind the quantum fears now moving price.",
+        "variant": "muted"
+      }
+    },
+    "item4Link": {
+      "type": "Link",
+      "props": {
+        "label": "theblock.co - F2Pool cofounder backs post-quantum Bitcoin upgrade; developers target January proposals",
+        "href": "https://www.theblock.co/news/ecosystems/2026-12-04-f2pool-cofounder-backs-post-quantum-bitcoin-upgrade-developers-target-january-proposals-450176"
+      }
+    },
+    "sep5": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "item5Heading": {
+      "type": "Heading",
+      "props": {
+        "text": "5. TSMC adds $100B to Arizona; US total now $265B",
+        "level": "h3"
+      }
+    },
+    "item5Body": {
+      "type": "Text",
+      "props": {
+        "text": "Announced Dec 4 alongside groundbreaking on a fifth Arizona fab; the program started at $12B in 2020.",
+        "variant": "body"
+      }
+    },
+    "item5Link": {
+      "type": "Link",
+      "props": {
+        "label": "techcrunch.com - TSMC adds $100B to Arizona factory because everyone is thirsty for chips",
+        "href": "https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/"
+      }
+    },
+    "sep6": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "alsoHeading": {
+      "type": "Heading",
+      "props": {
+        "text": "Also worth a glance",
+        "level": "h3"
+      }
+    },
+    "alsoStack": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "alsoItem1",
+        "alsoItem2"
+      ]
+    },
+    "alsoItem1": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "alsoItem1Text",
+        "alsoItem1Badge"
+      ]
+    },
+    "alsoItem1Text": {
+      "type": "Text",
+      "props": {
+        "text": "California will let customers demand a human agent starting 2027",
+        "variant": "body"
+      }
+    },
+    "alsoItem1Badge": {
+      "type": "Badge",
+      "props": {
+        "text": "Ars",
+        "variant": "outline"
+      }
+    },
+    "alsoItem2": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "alsoItem2Text",
+        "alsoItem2Badge"
+      ]
+    },
+    "alsoItem2Text": {
+      "type": "Text",
+      "props": {
+        "text": "Baseten raised $3B at a $30B valuation.",
+        "variant": "body"
+      }
+    },
+    "alsoItem2Badge": {
+      "type": "Badge",
+      "props": {
+        "text": "Funding",
+        "variant": "secondary"
+      }
+    }
+  }
+}
