@@ -209,13 +209,16 @@ aeon_present() {  # is the secret for provider $1 set?
     grok)       [ -n "${XAI_API_KEY:-}" ] ;;
     glm)        [ -n "${GLM_API_KEY:-${ZAI_API_KEY:-}}" ] ;;
     hivemindos) [ -n "${HIVEMINDOS_CREDIT_TOKEN:-}" ] ;;
+    hms)        [ -n "${HMS_API_KEY:-}" ] ;;
+    unorouter)  [ -n "${UNOROUTER_API_KEY:-}" ] ;;
+    pollinations) [ -n "${POLLINATIONS_API_KEY:-}" ] ;;
     *) false ;;
   esac
 }
 if [ -z "${GATEWAY:-}" ] || [ "${GATEWAY}" = "auto" ]; then
   # Ordered list of every provider whose secret is set (priority via GATEWAY_ORDER).
   AEON_CANDIDATES=""
-  for provider in ${GATEWAY_ORDER:-claude anthropic openrouter bankr usepod venice surplus grok glm hivemindos}; do
+  for provider in ${GATEWAY_ORDER:-claude anthropic hms unorouter pollinations openrouter bankr usepod venice surplus grok glm hivemindos}; do
     if aeon_present "$provider"; then AEON_CANDIDATES="${AEON_CANDIDATES:+$AEON_CANDIDATES }$provider"; fi
   done
   [ -z "$AEON_CANDIDATES" ] && AEON_CANDIDATES="direct"
@@ -429,6 +432,33 @@ case "${GATEWAY:-direct}" in
       "${HIVEMINDOS_BASE_URL:-https://hivemindos-paid-agent-gateway.hivemindos.workers.dev/api/paid-agents/default}/chat/completions" \
       "$HIVEMINDOS_CREDIT_TOKEN" "$hivemindos_model" "hivemindos"
     gw_notice "Routing through HivemindOS Models via claude-code-router (${hivemindos_model})"
+    ;;
+
+  hms)  # SIDECAR — relais gratuit 100milionseek (OpenAI-compatible)
+    require_secret HMS_API_KEY
+    hms_model="${HMS_MODEL:-deepseek-v4.1-flash-free}"
+    start_ccr_sidecar hms \
+      "${HMS_BASE_URL:-https://100milionseek.top/v1/chat/completions}" \
+      "$HMS_API_KEY" "$hms_model"
+    gw_notice "Routing through 100milionseek via claude-code-router (${hms_model})"
+    ;;
+
+  unorouter)  # SIDECAR — UnoRouter (modèles :free)
+    require_secret UNOROUTER_API_KEY
+    unorouter_model="${UNOROUTER_MODEL:-step-5-preview:free}"
+    start_ccr_sidecar unorouter \
+      "${UNOROUTER_BASE_URL:-https://api.unorouter.com/v1/chat/completions}" \
+      "$UNOROUTER_API_KEY" "$unorouter_model"
+    gw_notice "Routing through UnoRouter via claude-code-router (${unorouter_model})"
+    ;;
+
+  pollinations)  # SIDECAR — Pollinations (texte, OpenAI-compatible)
+    require_secret POLLINATIONS_API_KEY
+    pollinations_model="${POLLINATIONS_MODEL:-openai}"
+    start_ccr_sidecar pollinations \
+      "${POLLINATIONS_BASE_URL:-https://text.pollinations.ai/openai}" \
+      "$POLLINATIONS_API_KEY" "$pollinations_model"
+    gw_notice "Routing through Pollinations via claude-code-router (${pollinations_model})"
     ;;
 
   direct|"")  # NATIVE — Anthropic API or an Anthropic-compatible endpoint

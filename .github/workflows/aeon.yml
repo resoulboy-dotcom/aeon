@@ -404,6 +404,9 @@ jobs:
           # into the harness's config (provider keys). Everything lands in the
           # runner's ephemeral $HOME and is never echoed.
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          HMS_API_KEY: ${{ secrets.HMS_API_KEY }}
+          UNOROUTER_API_KEY: ${{ secrets.UNOROUTER_API_KEY }}
+          POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
           CODEX_AUTH: ${{ secrets.CODEX_AUTH }}
           KIMI_AUTH: ${{ secrets.KIMI_AUTH }}
           HERMES_AUTH: ${{ secrets.HERMES_AUTH }}
@@ -457,7 +460,7 @@ jobs:
           SECRETS=$(grep -oE '\$\{?[A-Z][A-Z0-9_]{2,}\}?' "$SKILL_FILE" 2>/dev/null | \
             sed 's/[${}]//g' | \
             grep -E '_(API_KEY|KEY|TOKEN|SECRET|WEBHOOK_URL)$' | \
-            grep -vE '^(GITHUB_TOKEN|GH_TOKEN|ANTHROPIC_API_KEY|CLAUDE_CODE_OAUTH_TOKEN|BANKR_LLM_KEY|OPENROUTER_API_KEY|USEPOD_TOKEN|VENICE_API_KEY|SURPLUS_API_KEY|HIVEMINDOS_CREDIT_TOKEN|TELEGRAM_|DISCORD_|SLACK_)' | \
+            grep -vE '^(GITHUB_TOKEN|GH_TOKEN|ANTHROPIC_API_KEY|CLAUDE_CODE_OAUTH_TOKEN|BANKR_LLM_KEY|OPENROUTER_API_KEY|USEPOD_TOKEN|VENICE_API_KEY|SURPLUS_API_KEY|HIVEMINDOS_CREDIT_TOKEN|HMS_API_KEY|UNOROUTER_API_KEY|POLLINATIONS_API_KEY|TELEGRAM_|DISCORD_|SLACK_)' | \
             sort -u) || true
 
           [ -z "$SECRETS" ] && exit 0
@@ -818,6 +821,9 @@ jobs:
           ANTHROPIC_BASE_URL: ${{ vars.ANTHROPIC_BASE_URL }}
           BANKR_LLM_KEY: ${{ secrets.BANKR_LLM_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          HMS_API_KEY: ${{ secrets.HMS_API_KEY }}
+          UNOROUTER_API_KEY: ${{ secrets.UNOROUTER_API_KEY }}
+          POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
           # Native harness-provider keys — read at run time by the api-key auth
           # paths (codex→OpenAI, pi→Anthropic/OpenAI, vibe→Mistral). The OAuth
           # captures need nothing here: their creds are already on disk from install.
@@ -1687,6 +1693,9 @@ jobs:
           ANTHROPIC_BASE_URL: ${{ vars.ANTHROPIC_BASE_URL }}
           BANKR_LLM_KEY: ${{ secrets.BANKR_LLM_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          HMS_API_KEY: ${{ secrets.HMS_API_KEY }}
+          UNOROUTER_API_KEY: ${{ secrets.UNOROUTER_API_KEY }}
+          POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
           # Native harness-provider keys — read at run time by the api-key auth
           # paths (codex→OpenAI, pi→Anthropic/OpenAI, vibe→Mistral). The OAuth
           # captures need nothing here: their creds are already on disk from install.
@@ -2020,6 +2029,9 @@ jobs:
           ANTHROPIC_BASE_URL: ${{ vars.ANTHROPIC_BASE_URL }}
           BANKR_LLM_KEY: ${{ secrets.BANKR_LLM_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          HMS_API_KEY: ${{ secrets.HMS_API_KEY }}
+          UNOROUTER_API_KEY: ${{ secrets.UNOROUTER_API_KEY }}
+          POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
           # Native harness-provider keys — read at run time by the api-key auth
           # paths (codex→OpenAI, pi→Anthropic/OpenAI, vibe→Mistral). The OAuth
           # captures need nothing here: their creds are already on disk from install.

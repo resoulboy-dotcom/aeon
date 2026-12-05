@@ -475,6 +475,9 @@ jobs:
           # Provider credentials — restored (OAuth captures) or written into the
           # harness's config (API keys). All land in the runner's ephemeral $HOME.
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          HMS_API_KEY: ${{ secrets.HMS_API_KEY }}
+          UNOROUTER_API_KEY: ${{ secrets.UNOROUTER_API_KEY }}
+          POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
           CODEX_AUTH: ${{ secrets.CODEX_AUTH }}
           KIMI_AUTH: ${{ secrets.KIMI_AUTH }}
           HERMES_AUTH: ${{ secrets.HERMES_AUTH }}
@@ -525,6 +528,9 @@ jobs:
           HOOK_MAINNET_OK: ${{ vars.HOOK_MAINNET_OK }}
           BANKR_LLM_KEY: ${{ secrets.BANKR_LLM_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          HMS_API_KEY: ${{ secrets.HMS_API_KEY }}
+          UNOROUTER_API_KEY: ${{ secrets.UNOROUTER_API_KEY }}
+          POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
           USEPOD_TOKEN: ${{ secrets.USEPOD_TOKEN }}
           VENICE_API_KEY: ${{ secrets.VENICE_API_KEY }}
           HIVEMINDOS_CREDIT_TOKEN: ${{ secrets.HIVEMINDOS_CREDIT_TOKEN }}

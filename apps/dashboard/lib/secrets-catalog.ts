@@ -89,6 +89,24 @@ export const BUILTIN_SECRETS: Omit<Secret, 'isSet'>[] = [
       'HivemindOS Models credit token - routes Claude Code through HivemindOS (the hivemindos gateway), billed to a credit balance instead of a provider account of your own. Pick HivemindOS in Connect, or set it here. Optional repo variables: HIVEMINDOS_MODEL (default inclusionai/ling-3.0-flash), HIVEMINDOS_BASE_URL, HIVEMINDOS_MAX_TOKENS. Get one at hivemindos.liamvisionary.com',
   },
   {
+    name: 'HMS_API_KEY',
+    group: 'Core',
+    description:
+      "Relais 100milionseek (gratuit, OpenAI-compatible) - routes Claude Code through the hms gateway sidecar. Optional repo variables: HMS_MODEL (default deepseek-v4.1-flash-free), HMS_BASE_URL.",
+  },
+  {
+    name: 'UNOROUTER_API_KEY',
+    group: 'Core',
+    description:
+      'UnoRouter API key (free :free models) - routes Claude Code through the unorouter gateway sidecar. Optional repo variables: UNOROUTER_MODEL, UNOROUTER_BASE_URL.',
+  },
+  {
+    name: 'POLLINATIONS_API_KEY',
+    group: 'Core',
+    description:
+      'Pollinations API token (free tier) - routes Claude Code through the pollinations gateway sidecar. Optional repo variables: POLLINATIONS_MODEL, POLLINATIONS_BASE_URL.',
+  },
+  {
     name: 'OPENAI_API_KEY',
     group: 'Core',
     description:

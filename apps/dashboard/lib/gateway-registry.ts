@@ -39,6 +39,12 @@ export const GATEWAY_REGISTRY = {
     prefixes: [],
     domain: 'hivemindos.liamvisionary.com',
   },
+  // Passerelles gratuites (OpenAI-compatible, pontées par le sidecar
+  // claude-code-router).Ajoutées par l'opérateur du fork : relais 100milionseek,
+  // UnoRouter (:free) et Pollinations. Dropdown-only (pas de préfixe de clé).
+  hms: { label: '100milionseek', secretName: 'HMS_API_KEY', prefixes: [], domain: '100milionseek.top' },
+  unorouter: { label: 'UnoRouter', secretName: 'UNOROUTER_API_KEY', prefixes: [], domain: 'unorouter.com' },
+  pollinations: { label: 'Pollinations', secretName: 'POLLINATIONS_API_KEY', prefixes: [], domain: 'pollinations.ai' },
 } as const
 
 // The claude gateway cascade is mirrored in harness-adapter/gateways.json
