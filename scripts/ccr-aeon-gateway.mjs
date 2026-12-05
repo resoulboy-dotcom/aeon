@@ -14,6 +14,9 @@
 //               slots, which 3.x no longer reads.
 //   hivemindos  true on the hivemindos arm: reshape the final upstream request
 //               for the credit-billed endpoint (scripts/ccr-hivemindos.js).
+//   maxTokensCap number - clamp requestBody.max_tokens to this value. Claude
+//               Code asks 128000 by default; relays that bill per token cap
+//               their models lower (e.g. 65536) and answer 400 otherwise.
 //
 // Every request also goes through scripts/ccr-sanitize.js before routing (blank
 // text blocks, cache_control), the job ccr-sanitize.js did as a 2.x transformer.
@@ -33,6 +36,9 @@ export default function createGatewayPlugin({ plugin } = {}) {
         if (!requestBody || typeof requestBody !== 'object') return undefined
         sanitizeRequest(requestBody)
         if (cfg.pinModel) requestBody.model = cfg.pinModel
+        if (cfg.maxTokensCap && typeof requestBody.max_tokens === 'number' && requestBody.max_tokens > cfg.maxTokensCap) {
+          requestBody.max_tokens = cfg.maxTokensCap
+        }
         return { requestBody }
       },
     }],

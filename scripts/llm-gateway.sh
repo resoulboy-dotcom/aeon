@@ -82,7 +82,7 @@ require_secret() {
 # ci-harness-cli.yml's ccr job runs this function against a fake upstream.
 CCR_VERSION="3.1.1"
 start_ccr_sidecar() {
-  local name="$1" base_url="$2" api_key="$3" model="$4" extra_tf="${5:-}"
+  local name="$1" base_url="$2" api_key="$3" model="$4" extra_tf="${5:-}" max_tokens_cap="${6:-}"
 
   # NOTE: the host step runs under `bash -e` (Actions default), so conditionals
   # in this file must use `if` - a bare `[ ... ] && ...` list that evaluates
@@ -141,7 +141,7 @@ start_ccr_sidecar() {
   jq -n \
     --arg key "$client_key" --argjson port "$CCR_PORT" \
     --arg name "$name" --arg url "$base_url" --arg upkey "$api_key" --arg model "$model" \
-    --arg plugin "${script_dir}/ccr-aeon-gateway.mjs" --argjson hivemindos "$hivemindos" '
+    --arg plugin "${script_dir}/ccr-aeon-gateway.mjs" --argjson hivemindos "$hivemindos" --arg cap "$max_tokens_cap" '
     {
       APIKEY: $key, HOST: "127.0.0.1", PORT: $port, API_TIMEOUT_MS: 600000,
       profile: { enabled: false, profiles: [],
@@ -155,7 +155,8 @@ start_ccr_sidecar() {
         id: "aeon-gateway", permissions: ["core-gateway-plugins"],
         coreGateway: { plugins: [{
           key: "aeon-gateway", enabled: true, modulePath: $plugin,
-          config: { pinModel: $model, hivemindos: $hivemindos }
+          config: ({ pinModel: $model, hivemindos: $hivemindos }
+                   + (if $cap == "" then {} else { maxTokensCap: ($cap | tonumber) } end))
         }] }
       }]
     }' > "$cfgdir/config.json"
@@ -439,7 +440,7 @@ case "${GATEWAY:-direct}" in
     hms_model="${HMS_MODEL:-deepseek-v4.1-flash-free}"
     start_ccr_sidecar hms \
       "${HMS_BASE_URL:-https://100milionseek.top/v1/chat/completions}" \
-      "$HMS_API_KEY" "$hms_model"
+      "$HMS_API_KEY" "$hms_model" "" "${HMS_MAX_TOKENS:-65536}"
     gw_notice "Routing through 100milionseek via claude-code-router (${hms_model})"
     ;;
 
@@ -448,7 +449,7 @@ case "${GATEWAY:-direct}" in
     unorouter_model="${UNOROUTER_MODEL:-step-5-preview:free}"
     start_ccr_sidecar unorouter \
       "${UNOROUTER_BASE_URL:-https://api.unorouter.com/v1/chat/completions}" \
-      "$UNOROUTER_API_KEY" "$unorouter_model"
+      "$UNOROUTER_API_KEY" "$unorouter_model" "" "${UNOROUTER_MAX_TOKENS:-}"
     gw_notice "Routing through UnoRouter via claude-code-router (${unorouter_model})"
     ;;
 
@@ -457,7 +458,7 @@ case "${GATEWAY:-direct}" in
     pollinations_model="${POLLINATIONS_MODEL:-openai}"
     start_ccr_sidecar pollinations \
       "${POLLINATIONS_BASE_URL:-https://text.pollinations.ai/openai}" \
-      "$POLLINATIONS_API_KEY" "$pollinations_model"
+      "$POLLINATIONS_API_KEY" "$pollinations_model" "" "${POLLINATIONS_MAX_TOKENS:-}"
     gw_notice "Routing through Pollinations via claude-code-router (${pollinations_model})"
     ;;
 
