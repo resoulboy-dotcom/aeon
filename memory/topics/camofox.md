@@ -3,7 +3,7 @@ title: Camoufox — stealth browser for Aeon
 description: What Camoufox / camofox-browser / camofox-mcp are, and the two ways to wire a stealth browser into a headless Aeon run.
 tags: [browser, automation, mcp, scraping, integration]
 resource: https://github.com/daijro/camoufox
-timestamp: 2026-12-06T02:10:00Z
+timestamp: 2026-12-06T12:05:00Z
 ---
 
 # Camoufox — stealth browser for Aeon
@@ -114,5 +114,35 @@ Do **not** IP-restrict: the runner IP changes every run.
 
 **Open choice for the operator:** camofox (Firefox identity, already installed) vs Hoody's native
 `browser` kit (nothing to install, Chromium stealth). Either way no Firefox build on the runner.
+
+## Publishing via browser (operator question, 2026-12-06 ~12:00 UTC)
+
+Operator plan: use the browser for **analysis** first, build the system, then **publish occasionally**
+— "c'est pour cela que j'ai intégré le navigateur là-bas".
+
+Verified from the `camofox-browser` README:
+
+- **Persistent profiles by `userId`** — `launchPersistentContext(userDataDir)`, data under
+  `~/.camofox/profiles/` (relocatable via `CAMOFOX_PROFILES_DIR`). Cookies/localStorage/IndexedDB
+  survive across runs; contexts are LRU-evicted but the profile stays on disk. ⇒ a logged-in X
+  session survives between GitHub Actions runs; no re-login per run.
+- Interaction routes: `POST /tabs/:id/click|type|press|scroll|scroll-element`, plus the aggregate
+  `POST /act` (click/type/press/scroll/scrollIntoView/hover/wait/extractStructured). *No `fill`
+  route* — multi-field = several `type` calls.
+- `GET /tabs/:id/screenshot`, downloads API (`/tabs/:id/downloads`, `/downloads/:id/content`).
+- **VNC** for CAPTCHA/2FA: `POST /sessions/:userId/toggle-display {"headless":"virtual"}` →
+  returns a `vncUrl` (noVNC, base port 6080, auto-stop 2 min). Linux only — Windows is headless-only.
+  Useful escape hatch if a login hits a captcha; not needed for normal runs.
+
+**Agreed design (sent to operator):** 3 phases — read (browser as fetch), learn (memory/topics +
+skills), publish (gated). Publishing = read-only `post-prep` skill drafts into `output/`, Telegram
+notification carries `Publier`, and the tap relaunches the browser to post. Callback scheme
+`run:<skill>:<arg>` verified in `scripts/telegram-route.sh:route_callback` → `dispatch_skill "$skill" "$arg1"`
+(var = `arg1` only). No autonomous posting.
+
+**Constraints stated honestly:** Hoody idle-reaps (~1 h) ⇒ publication must be on-demand, never a
+fixed cron. No X API keys in this env (`TWITTER_API_KEY`, `XAI_API_KEY` unset) ⇒ the browser session
+is the only X path; more fragile than an API, to be reported plainly if it breaks. Hoody machine
+token is control-plane only — camofox needs `CAMOFOX_URL` + `CAMOFOX_API_KEY`.
 
 See [environment](/topics/environment.md)

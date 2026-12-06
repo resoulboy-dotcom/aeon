@@ -30,7 +30,7 @@
 - Which keys are wired can only be read from the run's env (`node -e` on `process.env`); `gh api .../actions/secrets` is 403 for the actions bot. See [environment](/memory/topics/environment.md).
 
 ## Active Topics
-- [Camoufox (stealth browser)](/memory/topics/camofox.md) — host **resolved 2026-12-06: Hoody** (free, 3 computers). Needs `CAMOFOX_URL` + `CAMOFOX_API_KEY` as repo secrets (NOT the Hoody machine token — that's control-plane only). Then build the `browser` skill.
+- [Camoufox (stealth browser)](/memory/topics/camofox.md) — host **resolved 2026-12-06: Hoody** (free, 3 computers). Needs `CAMOFOX_URL` + `CAMOFOX_API_KEY` as repo secrets (NOT the Hoody machine token — that's control-plane only). Then build the `browser` skill. Publishing is **possible**: persistent profiles per `userId` (`~/.camofox/profiles`) keep a logged-in session across runs; design = read-only `post-prep` + Telegram "Publier" button, never autonomous.
 - [Reading socials without a browser](/memory/topics/social-reading.md) — X single tweet + timeline via syndication/jina OK; Reddit/Bluesky/Insta need keys; X keyword search impossible (Nitter dead).
 - [Environment & integrations](/memory/topics/environment.md) — keys wired for this instance
 - [Hoody](https://hoody.com/) — free Linux computers w/ exposed ports + native stealth-browser kit; hosts camofox. Free tier: 3 boxes, 10 Mbit/s.
