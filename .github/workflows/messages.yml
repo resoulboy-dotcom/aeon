@@ -3,7 +3,10 @@ run-name: "${{ inputs.message && format('msg ({0})', inputs.source || 'user') ||
 
 on:
   schedule:
-    - cron: '*/5 * * * *'
+    # Backstop only: the Hoody instant relay (aeon-telegram-relay.service)
+    # dispatches each message within ~1 s. This slower schedule only catches
+    # messages if that relay is ever down.
+    - cron: '*/15 * * * *'
   workflow_dispatch:
     inputs:
       message:
@@ -16,11 +19,12 @@ on:
         type: string
   repository_dispatch:
     # Message types -> the heavy `run` job (Claude interprets). Routing types
-    # (from the instant-mode webhook, pre-classified) -> the lightweight `route`
-    # job (no LLM). cron-tick -> the `poll` job (an external uptime pinger uses it
-    # to catch up dropped */5 schedule ticks). Scheduling itself now lives in the
-    # separate scheduler.yml, which also listens to schedule + cron-tick.
-    types: [telegram-message, discord-message, slack-message, cron-tick, telegram-command, telegram-callback, telegram-reply]
+    # (from the instant relay / webhook, pre-classified) -> the lightweight `route`
+    # job (no LLM). Messages are delivered by the Hoody instant relay as the exact
+    # dispatch the Cloudflare Worker sends; the schedule above is only a backstop,
+    # so cron-tick no longer starts a poll here — scheduler.yml keeps listening to
+    # it for scheduled skills.
+    types: [telegram-message, discord-message, slack-message, telegram-command, telegram-callback, telegram-reply]
 
 permissions:
   contents: write
