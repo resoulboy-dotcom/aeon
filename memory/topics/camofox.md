@@ -3,7 +3,7 @@ title: Camoufox — stealth browser for Aeon
 description: What Camoufox / camofox-browser / camofox-mcp are, and the two ways to wire a stealth browser into a headless Aeon run.
 tags: [browser, automation, mcp, scraping, integration]
 resource: https://github.com/daijro/camoufox
-timestamp: 2026-12-05T21:40:00Z
+timestamp: 2026-12-06T02:10:00Z
 ---
 
 # Camoufox — stealth browser for Aeon
@@ -79,8 +79,40 @@ See [MCP servers in skill runs](docs/CONFIGURATION.md) and [MCP OAuth](docs/mcp-
   heavy JS, X without API, dynamic price/catalog pages. Not for ban evasion or ToS circumvention.
 - **Detection** — the project says it can still be detected; Firefox identities only.
 
-## Open question for the operator
+## Hosting: resolved — Hoody (2026-12-06)
 
-Where to host it (Hermes box vs free-tier cloud). Blocking a `browser` skill + wiring.
+The operator installed the browser on a **Hoody** Linux computer (https://hoody.com/) and
+offered its machine token. Answer given: usable, and it is the host that was missing.
+
+**Hoody facts (verified 2026-12-06 from the runner):**
+
+| Item | Value |
+|---|---|
+| Free plan | 3 computers, 2c/3GB/20GB, **10 Mbit/s**, no card, no expiry |
+| Plus / Pro | $10/mo (12 computers, 50 Mbit/s) · $25/mo (30 computers, 200 Mbit/s) |
+| Control plane | `https://api.hoody.com/api/v1` — `GET /meta/subserver-plans` → **200 in 0.5 s** unauth |
+| Auth | `Authorization: Bearer hdy_…`; machine tokens via `POST /auth/tokens` (scopable, revocable) |
+| Exposed port | `https://{P}-{C}-http-<port>.{N}.computers.hoody.com` for anything bound `0.0.0.0:<port>` |
+| Kit URLs | `https://{P}-{C}-{kit}-{n}.{N}.computers.hoody.com`; **the URL is the credential** under default allow |
+| Native `browser` kit | Chromium (stealth = `patchright`) or Firefox; `/start`, `/browse`, `/snapshot`, `/action`, `/markdown`, `/screenshot`; 1 h idle reaping, no profile reuse |
+
+Runner egress is open (`install.hoody.com` → 200; egress IP `3.42.157.64`, changes per run).
+
+**Key correction to the earlier plan:** a Hoody **machine token is not the key to camofox**.
+It only drives the control plane (list/start computers, rebuild URLs). camofox access is
+`CAMOFOX_API_KEY` against the exposed port — two separate credentials.
+
+**Wiring (pending operator input):**
+- `HOODY_TOKEN` — optional, only to discover `{P}-{C}-{N}` and rebuild the port URL.
+- `CAMOFOX_URL` — `https://{P}-{C}-http-9377.{N}.computers.hoody.com`
+- `CAMOFOX_API_KEY` — camofox's own bearer.
+
+Both go in repo **secrets**, never in Telegram (chat is logged to `memory/logs/` and committed).
+Do **not** IP-restrict: the runner IP changes every run.
+
+**Test to run on receipt:** `GET /health` → `POST /tabs {userId:"aeon"}` → `POST /tabs/:id/navigate` → `GET /tabs/:id/snapshot`. All three green ⇒ build the `browser` skill (read-only, var = `<url> :: <what to extract>`).
+
+**Open choice for the operator:** camofox (Firefox identity, already installed) vs Hoody's native
+`browser` kit (nothing to install, Chromium stealth). Either way no Firefox build on the runner.
 
 See [environment](/topics/environment.md)
