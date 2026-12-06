@@ -7,7 +7,7 @@ permalink: /status/
 # Agent Status
 
 **Overall:** 🟢 OK
-**Updated:** 2026-12-06 00:03 UTC
+**Updated:** 2026-12-06 01:15 UTC
 **Open issues:** 0
 **Next scheduled run:** heartbeat at 08:00 UTC (2026-12-06)
 
@@ -21,10 +21,10 @@ Regressions also surface as **votable** per-skill GitHub Issues (`health: <skill
 
 | Skill | Last run | Status | Success rate | Consecutive failures |
 |-------|----------|--------|-------------:|---------------------:|
-| heartbeat | 2026-12-05 21:02 UTC | ✅ success | 100% | 0 |
+| heartbeat | 2026-12-06 00:05 UTC | ✅ success | 100% | 0 |
 | digest | 2026-12-05 19:54 UTC | ✅ success | 67% | 0 |
 
-Both scheduled skills are green. `heartbeat` is 2/2 on its runs. `digest` recovered from its earlier failures on 2026-12-05 (two failures at 16:27 UTC) and has since completed successful runs; no consecutive failures outstanding and its 67% rate over 6 runs is above the chronic-failure threshold.
+Both scheduled skills are green. `heartbeat` is 3/3 on its runs. `digest` recovered from its earlier failures on 2026-12-05 (two failures at 16:27 UTC) and has completed successful runs since; no consecutive failures outstanding and its 67% rate over 6 runs is above the chronic-failure threshold.
 
 ## Open issues
 
