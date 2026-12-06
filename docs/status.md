@@ -7,7 +7,7 @@ permalink: /status/
 # Agent Status
 
 **Overall:** 🟢 OK
-**Updated:** 2026-12-05 20:58 UTC
+**Updated:** 2026-12-06 00:03 UTC
 **Open issues:** 0
 **Next scheduled run:** heartbeat at 08:00 UTC (2026-12-06)
 
@@ -21,15 +21,14 @@ Regressions also surface as **votable** per-skill GitHub Issues (`health: <skill
 
 | Skill | Last run | Status | Success rate | Consecutive failures |
 |-------|----------|--------|-------------:|---------------------:|
+| heartbeat | 2026-12-05 21:02 UTC | ✅ success | 100% | 0 |
 | digest | 2026-12-05 19:54 UTC | ✅ success | 67% | 0 |
-| heartbeat | 2026-12-05 19:09 UTC | ✅ success | 100% | 0 |
 
-Both scheduled skills are green. `digest` recovered from its two earlier failures today (16:27 UTC) and has since completed two successful runs; no consecutive failures outstanding and its 67% rate over 6 runs is above the chronic-failure threshold. `heartbeat` completed its first run successfully at 19:09 UTC.
+Both scheduled skills are green. `heartbeat` is 2/2 on its runs. `digest` recovered from its earlier failures on 2026-12-05 (two failures at 16:27 UTC) and has since completed successful runs; no consecutive failures outstanding and its 67% rate over 6 runs is above the chronic-failure threshold.
 
 ## Open issues
 
 No open issues.
 
 ---
-
 *Data sources: `memory/cron-state.json` (run state), `memory/issues/INDEX.md` (filed issues), `aeon.yml` (enabled skills). Page regenerated every heartbeat; the workflow auto-commits it to `main` on each run.*

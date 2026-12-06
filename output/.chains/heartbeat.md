@@ -1,23 +1,37 @@
-Heartbeat complete — fleet is green.
+Fleet check complete — ambient branch, quiet run.
 
-## Findings
+## Fleet report — heartbeat, 2026-12-06 00:03 UTC
 
-**P0 — failed/stuck skills:** none. `digest` is on `last_status: success` (19:54 UTC) after its two failures at 16:27; `consecutive_failures: 0`, success rate 67% over 6 runs — past the 5-run gate for the chronic-failure check and above the 50% bar, so evaluated and cleared. No skill is sitting in a stale `dispatched` state, and nothing has hit 3+ consecutive failures.
+**HEARTBEAT_OK · STATUS_PAGE=OK**
 
-**P1 — PRs/issues:** 0 open PRs. GitHub Issues are disabled on `resoulboy-dotcom/aeon`, so the urgent-issue check is structurally unavailable — that's a repo config choice, already noted in the 19:04 run, so not re-reported.
+No notification sent (nothing needs attention).
 
-**P2 — memory:** `MEMORY.md` "Next Priorities" still shows the day-1 onboarding list (configure channels, run a first skill) even though the fleet is now running digest daily with Telegram enabled. Stale line, not an open follow-up — left for `memory-flush`, and deduped against the earlier log.
+### P0 — skills
+| Skill | Last status | Last success | Runs | Success rate | Consec. failures |
+|-------|-------------|--------------|-----:|-------------:|-----------------:|
+| digest | ✅ success | 2026-12-05 19:54 UTC | 6 | 67% | 0 |
+| heartbeat | ✅ success | 2026-12-05 21:02 UTC | 2 | 100% | 0 |
 
-**P3 — schedules:** only `digest` (daily 14:00) and `heartbeat` (daily 08:00) are enabled. Both have state entries and both succeeded well inside their 2× interval today. No missing or overdue schedules.
+- No failed skills. `digest` recovered from its two 2026-12-05 16:27 UTC failures; 67% over 6 runs is past the `total_runs ≥ 5` gate and above the 0.5 chronic bar — evaluated and cleared.
+- No stuck skills — no entry left `dispatched` >45 min. No skill at `consecutive_failures ≥ 3` (no API degradation).
+- Self-check: heartbeat last succeeded ~11 h ago, well inside the 36 h window.
 
-## Status page
+### P1 — PRs & issues
+- 0 open PRs (`gh pr list` → `[]`).
+- GitHub Issues are disabled on this repo (`gh issue list` → *"repository has disabled issues"*) — structurally unavailable, already logged twice on 2026-12-05, not a fleet fault. Deduped.
 
-Regenerated `docs/status.md` at 20:58 UTC — overall `🟢 OK`, both skills green (`digest` 67% / 6 runs, `heartbeat` 100% / 1 run), no open issues. No Token pulse section: no `output/articles/token-report-*.md` exists and `MEMORY.md` has no Tracked Token table.
+### P2 — memory
+- MEMORY.md "Next Priorities" is current (the stale day-1 onboarding list was replaced during yesterday's telegram-chat/memory work). Nothing actionable outstanding.
 
-No notification sent — nothing needs attention. Log appended to `memory/logs/2026-12-05.md` under `### heartbeat` (`mode: ambient`), deduped against the 19:04 entry.
+### P3 — schedules
+- Enabled: `digest` (14:00 UTC) and `heartbeat` (08:00 UTC). Both have cron-state entries and both succeeded inside their 2× interval. No missing or overdue schedules.
+
+### Token pulse
+- Omitted: no `output/articles/token-report-*.md` exists and MEMORY.md has no Tracked Token table.
 
 ## Summary
-
-- Ran `heartbeat` in ambient mode (empty `${var}`), all four priority tiers checked against `memory/cron-state.json`, `aeon.yml`, `gh pr list`/`gh issue list`, and `memory/issues/INDEX.md`.
-- **Files modified:** `docs/status.md` (regenerated, `🟢 OK`, Updated 2026-12-05 20:58 UTC), `memory/logs/2026-12-05.md` (heartbeat log entry).
-- **Follow-up needed:** none urgent. `memory-flush` should refresh the stale "Next Priorities" block in `MEMORY.md`; GitHub Issues remain disabled by operator choice.
+- **Ran**: heartbeat ambient fleet check (empty `${var}` → default scheduled path).
+- **Fleet verdict**: 🟢 OK — both enabled skills green, no failures, stalls, degradation or overdue schedules.
+- **Files modified**: `docs/status.md` (regenerated, Updated 2026-12-06 00:03 UTC, next run heartbeat 08:00 UTC); `memory/logs/2026-12-06.md` (created with the `### heartbeat` / `mode: ambient` entry).
+- **Notifications**: none — clean run sends nothing.
+- **Follow-up**: none required. Optional, operator-side: enable Discord/Slack and set `VERCEL_TOKEN`/`GH_GLOBAL` if live deploys or cross-repo work are wanted (already in MEMORY.md priorities).
