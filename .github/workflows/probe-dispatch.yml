@@ -1,9 +1,0 @@
-name: probe-dispatch
-on:
-  repository_dispatch:
-    types: [probe-event]
-jobs:
-  probe:
-    runs-on: ubuntu-24.04
-    steps:
-      - run: echo dispatched
