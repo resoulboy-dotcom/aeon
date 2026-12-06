@@ -2,11 +2,11 @@ name: Aeon · Messages
 run-name: "${{ inputs.message && format('msg ({0})', inputs.source || 'user') || (github.event_name == 'repository_dispatch' && github.event.action != 'cron-tick' && format('msg ({0})', github.event.action)) || 'poll' }}"
 
 on:
-  schedule:
-    # Backstop only: the Hoody instant relay (aeon-telegram-relay.service)
-    # dispatches each message within ~1 s. This slower schedule only catches
-    # messages if that relay is ever down.
-    - cron: '*/15 * * * *'
+  # No schedule: Telegram is consumed by the Hoody fast daemon
+  # (aeon-fast.service), which long-polls getUpdates and answers in one LLM
+  # call locally (<1 s reaction, ~4-10 s answer). A GitHub-side poll would
+  # fight it for the same bot offset and re-introduce the ~2 min path, so the
+  # poll is retired. workflow_dispatch stays for manual replays.
   workflow_dispatch:
     inputs:
       message:
