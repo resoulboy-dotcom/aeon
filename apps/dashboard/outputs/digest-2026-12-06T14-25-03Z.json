@@ -1,0 +1,349 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "title": "Digest - 2026-12-06",
+      "description": "TL;DR: Chrome et Edge coupent la confiance aux CA en ECDSA P-256 au 15 mars 2027, pendant que le bitcoin rebondit de 6 % après avoir cassé 42 000 $.",
+      "children": [
+        "item1",
+        "sep1",
+        "item2",
+        "sep2",
+        "item3",
+        "sep3",
+        "item4",
+        "sep4",
+        "alsohead",
+        "also1",
+        "also2",
+        "also3"
+      ]
+    },
+    "item1": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "h1",
+        "b1a",
+        "b1b",
+        "t1a",
+        "t1b",
+        "t1c",
+        "l1"
+      ]
+    },
+    "h1": {
+      "type": "Heading",
+      "props": {
+        "text": "1. Chrome et Edge ne feront plus confiance aux CA en ECDSA P-256 dès le 15 mars 2027",
+        "level": "h3"
+      }
+    },
+    "b1a": {
+      "type": "Badge",
+      "props": {
+        "text": "Sécurité",
+        "variant": "destructive"
+      }
+    },
+    "b1b": {
+      "type": "Badge",
+      "props": {
+        "text": "Échéance : 15 mars 2027",
+        "variant": "outline"
+      }
+    },
+    "t1a": {
+      "type": "Text",
+      "props": {
+        "text": "Chrome retirera sa confiance aux clés d'autorité de certification en P-256 (secp256r1) à cette date ; Microsoft a aligné Edge et WebView2. Tout site dont la chaîne de certificats contient une clé CA en P-256 affichera un avertissement pleine page. Fait suite à la déclaration conjointe OpenAI/Anthropic du 5 décembre.",
+        "variant": "body"
+      }
+    },
+    "t1b": {
+      "type": "Text",
+      "props": {
+        "text": "Why it matters: date ferme - vérifier toute la chaîne, racine incluse, et remplacer le certificat avant mars 2027.",
+        "variant": "caption"
+      }
+    },
+    "t1c": {
+      "type": "Text",
+      "props": {
+        "text": "Source : ghacks.net",
+        "variant": "muted"
+      }
+    },
+    "l1": {
+      "type": "Link",
+      "props": {
+        "label": "ghacks.net - Chrome and Edge will stop trusting P-256 certificate authorities",
+        "href": "https://www.ghacks.net/2026/12/06/chrome-and-edge-will-stop-trusting-p-256-certificate-authorities-as-openai-and-anthropic-confirm-crypto-flaws/"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "item2": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "h2",
+        "b2a",
+        "b2b",
+        "t2a",
+        "t2b",
+        "l2"
+      ]
+    },
+    "h2": {
+      "type": "Heading",
+      "props": {
+        "text": "2. Intel documente un erratum Hyper-Threading « No Fix » sur 12e-14e Gen et Core Ultra 200U",
+        "level": "h3"
+      }
+    },
+    "b2a": {
+      "type": "Badge",
+      "props": {
+        "text": "Matériel",
+        "variant": "secondary"
+      }
+    },
+    "b2b": {
+      "type": "Badge",
+      "props": {
+        "text": "No Fix",
+        "variant": "destructive"
+      }
+    },
+    "t2a": {
+      "type": "Text",
+      "props": {
+        "text": "Les spécifications de novembre 2026 listent ADL095 (Alder Lake), RPL081 (Raptor Lake et Refresh), MTL085 (Meteor Lake) et une partie des Core Ultra 200U : l'exécution peut être retardée sur le thread frère. Pas de correction silicium ; une mitigation BIOS est possible, sans mise à jour annoncée.",
+        "variant": "body"
+      }
+    },
+    "t2b": {
+      "type": "Text",
+      "props": {
+        "text": "Why it matters: rien à installer aujourd'hui, mais la mitigation dépendra du fabricant de carte mère.",
+        "variant": "caption"
+      }
+    },
+    "l2": {
+      "type": "Link",
+      "props": {
+        "label": "ghacks.net - Intel lists a Hyper-Threading bug in 12th to 14th gen CPUs and says it will not fix it",
+        "href": "https://www.ghacks.net/2026/12/06/intel-lists-a-hyper-threading-bug-in-12th-to-14th-gen-cpus-and-says-it-will-not-fix-it/"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "item3": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "h3",
+        "grid3",
+        "t3b",
+        "l3"
+      ]
+    },
+    "h3": {
+      "type": "Heading",
+      "props": {
+        "text": "3. Le bitcoin rebondit au-dessus de 46 000 $ après avoir cassé 42 000 $",
+        "level": "h3"
+      }
+    },
+    "grid3": {
+      "type": "Grid",
+      "props": {
+        "columns": 3,
+        "gap": "md"
+      },
+      "children": [
+        "s3a",
+        "s3b",
+        "s3c"
+      ]
+    },
+    "s3a": {
+      "type": "Stat",
+      "props": {
+        "label": "BTC",
+        "value": "46 000 $",
+        "delta": "+6 % (24 h)",
+        "trend": "up"
+      }
+    },
+    "s3b": {
+      "type": "Stat",
+      "props": {
+        "label": "ETH",
+        "value": "1 417 $"
+      }
+    },
+    "s3c": {
+      "type": "Stat",
+      "props": {
+        "label": "SOL",
+        "value": "60,6 $"
+      }
+    },
+    "t3b": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "t3a",
+        "t3c"
+      ]
+    },
+    "t3a": {
+      "type": "Text",
+      "props": {
+        "text": "BTC est remonté au-dessus de 47 000 $ en séance avant de se stabiliser vers 46 000 $ (+6 % sur 24 h, CoinGecko) ; ETH à 1 417 $ et SOL à 60,6 $. Côté dégâts, Morpho sur Base a saisi 118 M$ de cbBTC en une journée, sur 5 750 portefeuilles liquidés le 4 décembre.",
+        "variant": "body"
+      }
+    },
+    "t3c": {
+      "type": "Text",
+      "props": {
+        "text": "Why it matters: le rebond ne solde pas le levier - 326 portefeuilles portaient 85 % du collatéral saisi la veille.",
+        "variant": "caption"
+      }
+    },
+    "l3": {
+      "type": "Link",
+      "props": {
+        "label": "thedefiant.io - Morpho sees $118 million in cbBTC seized in a day",
+        "href": "https://thedefiant.io/news/defi/morpho-sees-118-million-in-cbbtc-seized-in-a-day"
+      }
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "item4": {
+      "type": "Stack",
+      "props": {
+        "direction": "vertical",
+        "gap": "sm"
+      },
+      "children": [
+        "h4",
+        "b4a",
+        "b4b",
+        "t4a",
+        "t4b",
+        "l4"
+      ]
+    },
+    "h4": {
+      "type": "Heading",
+      "props": {
+        "text": "4. Minisign 2 passe à la signature post-quantique SLH-DSA",
+        "level": "h3"
+      }
+    },
+    "b4a": {
+      "type": "Badge",
+      "props": {
+        "text": "Post-quantique",
+        "variant": "default"
+      }
+    },
+    "b4b": {
+      "type": "Badge",
+      "props": {
+        "text": "SLH-DSA",
+        "variant": "outline"
+      }
+    },
+    "t4a": {
+      "type": "Text",
+      "props": {
+        "text": "Première révision majeure depuis 2015 : de Ed25519 à SLH-DSA (ex-SPHINCS+), clés publiques de 32 octets comme aujourd'hui. Formats et interfaces inchangés, étiquette « minisign2 » ; implémentations Zig, C et Go disponibles.",
+        "variant": "body"
+      }
+    },
+    "t4b": {
+      "type": "Text",
+      "props": {
+        "text": "Why it matters: vérifier les mises à jour logicielles devient résistant au quantique sans toucher vos scripts.",
+        "variant": "caption"
+      }
+    },
+    "l4": {
+      "type": "Link",
+      "props": {
+        "label": "00f.net - Minisign 2",
+        "href": "https://00f.net/2026/12/04/minisign2/"
+      }
+    },
+    "sep4": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "alsohead": {
+      "type": "Heading",
+      "props": {
+        "text": "Also worth a glance",
+        "level": "h4"
+      }
+    },
+    "also1": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Amazon publie Ergo, MoE de 1,1 T paramètres en open-weights (1 $/M tokens entrée sur OpenRouter)",
+        "href": "https://decrypt.co/resources/what-is-amazon-ergo-the-open-weights-ai-model-built-for-coding",
+        "source": "decrypt.co",
+        "score": "1 $/M tokens entrée"
+      }
+    },
+    "also2": {
+      "type": "StoryLink",
+      "props": {
+        "title": "Portefeuilles post-quantiques de Bittensor en ligne, opt-in, sans date de migration réseau",
+        "href": "https://thedefiant.io/news/blockchains/bittensor-s-post-quantum-wallets-are-live-ahead-of-chain-upgrade",
+        "source": "thedefiant.io",
+        "score": "opt-in"
+      }
+    },
+    "also3": {
+      "type": "StoryLink",
+      "props": {
+        "title": "MAI Transcribe 2.5 à 0,10 $/heure d'audio, premier sur FLEURS",
+        "href": "https://microsoft.ai/news/mai-transcribe-2-5/",
+        "source": "microsoft.ai",
+        "score": "0,10 $/h audio"
+      }
+    }
+  }
+}

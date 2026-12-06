@@ -1,32 +1,27 @@
-ℹ️ Digest du 2026-12-05
+ℹ️ Digest 2026-12-06
 
-*Digest du 2026-12-05*
+*Digest - 2026-12-06*
 
-_TL;DR : le risque quantique est passé en 48 h de la note bancaire à la migration de cold wallets, pendant que le marché crypto perdait 12 %._
+_TL;DR: Chrome et Edge coupent la confiance aux CA en ECDSA P-256 au 15 mars 2027, pendant que le bitcoin rebondit de 6 % apres avoir casse 42 000 $._
 
-1. *Standard Chartered divise par deux ses cibles bitcoin, au nom du risque quantique*
-   Cible fin 2026 ramenée de 100 000 à 60 000 $, 2027-2030 divisées par deux. Pour Geoffrey Kendrick le danger n'est pas la chaîne mais les vieux wallets : ~2 M BTC, dont ~1,1 M de Satoshi, sur des clés vulnérables.
-   Pourquoi ça compte : une banque de premier rang intègre le risque quantique à ses cibles, en pleine chute - BTC 43 100 $, -12,4 % sur 24 h.
-   https://www.theblock.co/newsletters/the-daily/2026-12-04-stanchart-bitcoin-price-targets-metaplanet-btc-more-crypto-news-450718
+1. *Chrome et Edge ne feront plus confiance aux CA en ECDSA P-256 des le 15 mars 2027*
+   Chrome retirera sa confiance aux cles d'autorite de certification en P-256 (secp256r1) a cette date ; Microsoft a aligne Edge et WebView2. Tout site dont la chaine de certificats contient une cle CA en P-256 affichera un avertissement pleine page. Fait suite a la declaration conjointe OpenAI/Anthropic du 5 decembre.
+   Why it matters: date ferme - verifier toute la chaine, racine incluse, et remplacer le certificat avant mars 2027.
+   https://www.ghacks.net/2026/12/06/chrome-and-edge-will-stop-trusting-p-256-certificate-authorities-as-openai-and-anthropic-confirm-crypto-flaws/
 
-2. *9 450 BTC minés en 2009-2010 ont bougé, les plus vieilles pièces jamais dépensées*
-   414 M$ sur 189 récompenses de bloc intactes, par vagues depuis mercredi. Arkham et Galaxy l'attribuent à un mineur précoce, pas à Satoshi : l'extra-nonce ne colle pas au motif « Patoshi ».
-   Pourquoi ça compte : aucun dépôt en exchange, et on y lit une migration de custody hors adresses legacy.
-   https://www.theblock.co/news/ecosystems/2026-12-05-414-million-of-the-earliest-bitcoin-ever-mined-started-moving-for-the-first-time-this-week-450781
+2. *Intel documente un erratum Hyper-Threading « No Fix » sur 12e-14e Gen et Core Ultra 200U*
+   Les specifications de novembre 2026 listent ADL095 (Alder Lake), RPL081 (Raptor Lake et Refresh), MTL085 (Meteor Lake) et une partie des Core Ultra 200U : l'execution peut etre retardee sur le thread frere. Pas de correction silicium ; une mitigation BIOS est possible, sans mise a jour annoncee.
+   Why it matters: rien a installer aujourd'hui, mais la mitigation dependra du fabricant de carte mere.
+   https://www.ghacks.net/2026/12/06/intel-lists-a-hyper-threading-bug-in-12th-to-14th-gen-cpus-and-says-it-will-not-fix-it/
 
-3. *Binance bascule ses cold wallets et lance un fonds quantique de 10 M$*
-   Les avoirs vont vers des adresses sans historique de clé publique onchain, preuve de réserves refaite ensuite. Les 10 M$ financent Bitcoin Core, Ethereum et des outils de migration.
-   Pourquoi ça compte : le plus gros exchange traite l'exposition quantique comme une échéance opérationnelle.
-   https://cointelegraph.com/news/binance-announces-post-quantum-upgrade-for-blockchain-security
+3. *Le bitcoin rebondit au-dessus de 46 000 $ apres avoir casse 42 000 $*
+   BTC est remonte au-dessus de 47 000 $ en seance avant de se stabiliser vers 46 000 $ (+6 % sur 24 h, CoinGecko) ; ETH a 1 417 $ et SOL a 60,6 $. Cote degats, Morpho sur Base a saisi 118 M$ de cbBTC en une journee, sur 5 750 portefeuilles liquides le 4 decembre.
+   Why it matters: le rebond ne solde pas le levier - 326 portefeuilles portaient 85 % du collaterale saisi la veille.
+   https://thedefiant.io/news/defi/morpho-sees-118-million-in-cbbtc-seized-in-a-day
 
-4. *FreeHand (Microsoft Research) bat Codex, Claude Code et Gemini CLI*
-   Un prompt de ~200 mots, un seul outil bash, un fichier de contexte que le modèle édite. Sur 5 domaines et 3 familles de modèles il gagne les 11 configurations, +5,1 points à 49 % de coût en moins.
-   Pourquoi ça compte : si ça se reproduit, le harness pèse plus que l'éditeur du modèle. arXiv:2612.02442.
-   https://microsoft.github.io/FreeHand/
+4. *Minisign 2 passe a la signature post-quantique SLH-DSA*
+   Premiere revision majeure depuis 2015 : de Ed25519 a SLH-DSA (ex-SPHINCS+), cles publiques de 32 octets comme aujourd'hui. Formats et interfaces inchanges, etiquette « minisign2 » ; implementations Zig, C et Go disponibles.
+   Why it matters: verifier les mises a jour logicielles devient resistant au quantique sans toucher vos scripts.
+   https://00f.net/2026/12/04/minisign2/
 
-5. *YouTube exclut les morceaux 100 % IA du partage des revenus d'abonnement*
-   La musique IA reste en ligne et garde les revenus pub, mais ne touche plus l'argent des abonnés. Un outil de scan permet de demander le retrait des clones de voix.
-   Pourquoi ça compte : première ligne, côté paiement, entre « assisté par IA » et « entièrement IA ».
-   https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/
-
-*Aussi :* Ripple fait du XRP quantum-safe une priorité 2027 · Metaplanet pourrait vendre ~6 600 BTC (320 M$) · Payward (Kraken) obtient un accord OCC conditionnel · Mistral renomme Le Chat en Vibe, avec agent de code à 14,99 $/mois · Play Integrity bloque GrapheneOS sur les apps auto et identité.
+*Also worth a glance:* Amazon publie Ergo, MoE de 1,1 T parametres en open-weights (1 $/M tokens entree sur OpenRouter) - https://decrypt.co/resources/what-is-amazon-ergo-the-open-weights-ai-model-built-for-coding · Portefeuilles post-quantiques de Bittensor en ligne, opt-in, sans date de migration reseau - https://thedefiant.io/news/blockchains/bittensor-s-post-quantum-wallets-are-live-ahead-of-chain-upgrade · MAI Transcribe 2.5 a 0,10 $/heure d'audio, premier sur FLEURS - https://microsoft.ai/news/mai-transcribe-2-5/

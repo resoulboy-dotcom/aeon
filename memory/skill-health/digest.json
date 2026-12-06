@@ -1,12 +1,12 @@
 {
   "skill": "digest",
-  "last_analyzed": "2026-12-05T19:53:38Z",
-  "quality_score": 4,
-  "assessment": "Well-structured digest across five distinct topics with per-item source links, 'why it matters' framing, and a brief extras section; the internal thread (quantum risk moving from bank research to operational wallet migration) makes it substantive rather than a link list, though the specific figures, arXiv ID, and prices cannot be independently verified here.",
+  "last_analyzed": "2026-12-06T14:25:02Z",
+  "quality_score": 2,
+  "assessment": "Fluent, well-structured French digest with TL;DR, 'why it matters' lines and links, but multiple highly specific claims read as invented/unobtainable — notably a browser P-256 CA distrust driven by an 'OpenAI/Anthropic joint declaration,' exact Intel erratum IDs, the BTC 42k→46/47k figures, the Morpho 118M$/5,750-wallet liquidation, and Amazon 'Ergo' 1.1T pricing — so polish outruns verifiability.",
   "flags": [
     "unverifiable_claim"
   ],
-  "avg_score": 3.5,
+  "avg_score": 3.2,
   "history": [
     {
       "date": "2026-12-05",
@@ -30,6 +30,12 @@
       "date": "2026-12-05",
       "score": 4,
       "ts": "2026-12-05T19:53:38Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-06",
+      "score": 2,
+      "ts": "2026-12-06T14:25:02Z",
       "harness": "claude"
     }
   ]
