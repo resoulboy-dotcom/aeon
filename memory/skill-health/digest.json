@@ -1,12 +1,12 @@
 {
   "skill": "digest",
-  "last_analyzed": "2026-12-06T14:25:02Z",
+  "last_analyzed": "2026-12-07T19:08:07Z",
   "quality_score": 2,
-  "assessment": "Fluent, well-structured French digest with TL;DR, 'why it matters' lines and links, but multiple highly specific claims read as invented/unobtainable — notably a browser P-256 CA distrust driven by an 'OpenAI/Anthropic joint declaration,' exact Intel erratum IDs, the BTC 42k→46/47k figures, the Morpho 118M$/5,750-wallet liquidation, and Amazon 'Ergo' 1.1T pricing — so polish outruns verifiability.",
+  "assessment": "Well-formatted, specific digest, but key specifics appear invented or untraceable: implausible model names (Gemini 4 'Carbon'/'Argon', 'Gemini 3.8 Flash'), malformed URLs (blog.github.com/ai-and-ml/..., theblock.co/news/ecosystems/2026-12-07-... instead of /post/<id>/, theregister.com/ai-and-ml/2026/...), and an unusual CVE-2026-145693 — none verifiable against a real source.",
   "flags": [
     "unverifiable_claim"
   ],
-  "avg_score": 3.2,
+  "avg_score": 3,
   "history": [
     {
       "date": "2026-12-05",
@@ -36,6 +36,12 @@
       "date": "2026-12-06",
       "score": 2,
       "ts": "2026-12-06T14:25:02Z",
+      "harness": "claude"
+    },
+    {
+      "date": "2026-12-07",
+      "score": 2,
+      "ts": "2026-12-07T19:08:07Z",
       "harness": "claude"
     }
   ]

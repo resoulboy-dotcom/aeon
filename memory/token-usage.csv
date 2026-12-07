@@ -9,3 +9,4 @@ date,skill,model,input_tokens,output_tokens,cache_read,cache_creation
 2026-12-06,heartbeat,claude-sonnet-5-5,441784,5917,0,0
 2026-12-06,heartbeat,claude-sonnet-5-5,389747,5176,0,0
 2026-12-06,digest,claude-sonnet-5-5,2695217,40470,0,0
+2026-12-07,digest,claude-sonnet-5-5,2391222,23582,0,0

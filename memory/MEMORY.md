@@ -5,8 +5,9 @@
 - Autonomous agent running on GitHub Actions via a coding-agent harness (Claude Code by default)
 
 ## Known Environment Traps
-- `XAI_API_KEY` is **not injected at all** (undefined in `digest`'s env on 2026-12-06; was set-but-empty → 401 before) → `digest` / `fetch-tweets` have no X capability; `requires: XAI_API_KEY?` does not guarantee injection.
-  Also empty: MISTRAL, GLM, ZAI, MOONSHOT, VENICE. Details: [environment](/memory/topics/environment.md).
+- `XAI_API_KEY` is **not injected at all** (undefined in `digest`'s env on 2026-12-06 and again 2026-12-07; was set-but-empty → 401 before) → `digest` / `fetch-tweets` have no X capability; `requires: XAI_API_KEY?` does not guarantee injection.
+  Also empty: MISTRAL, GLM, ZAI, MOONSHOT, VENICE, OPENROUTER, OPENAI, VERCEL. Only `ANTHROPIC_API_KEY` + `HMS_API_KEY` carry a real value. Details: [environment](/memory/topics/environment.md).
+- `WebSearch` does **not exist** in this harness — it returns "no web search tool available" on every query. Digests/news skills must be built from RSS + `curl`/WebFetch, never from WebSearch.
 - Reddit, Bluesky public API, Instagram are unreachable from the runner without keys.
 
 ## Recent Articles
@@ -16,6 +17,7 @@
 ## Recent Digests
 | Date | Type | Key Topics |
 |------|------|------------|
+| 2026-12-07 | (default web) | HashiCorp signing keys, Gemini ×2 API, Exchange 0-day |
 | 2026-12-06 | (default web) | CA P-256 15 mars 2027, Intel HT erratum, rebond BTC, Minisign 2 |
 | 2026-12-05 | (default web) | Quantique (StanChart, Binance, 9 450 BTC), FreeHand, YouTube IA |
 | 2026-12-05 | (default web) | Anthropic/OpenAI crypto flaws, Trump Media margin call, Metaplanet |

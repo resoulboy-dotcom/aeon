@@ -1,0 +1,31 @@
+# memory/feeds.yml — RSS/Atom sources for the `digest` skill (var: "rss" / "rss: <topic>" / "<topic> +rss").
+# Seeded 2026-12-07 from feeds verified reachable (HTTP 200) from the GitHub Actions runner.
+feeds:
+  - name: Hacker News (100+ points)
+    url: https://hnrss.org/frontpage?points=100
+  - name: TechCrunch
+    url: https://techcrunch.com/feed/
+  - name: Ars Technica
+    url: https://feeds.arstechnica.com/arstechnica/index
+  - name: The Register
+    url: https://www.theregister.com/headlines.atom
+  - name: BleepingComputer
+    url: https://www.bleepingcomputer.com/feed/
+  - name: SecurityWeek
+    url: https://www.securityweek.com/feed/
+  - name: The Hacker News
+    url: https://feeds.feedburner.com/TheHackersNews
+  - name: gHacks
+    url: https://www.ghacks.net/feed/
+  - name: GitHub Blog
+    url: https://github.blog/feed/
+  - name: Lobsters
+    url: https://lobste.rs/rss
+  - name: Cointelegraph
+    url: https://cointelegraph.com/rss
+  - name: The Block
+    url: https://www.theblock.co/rss.xml
+  - name: Decrypt
+    url: https://decrypt.co/feed
+  - name: The Defiant
+    url: https://thedefiant.io/api/feed
