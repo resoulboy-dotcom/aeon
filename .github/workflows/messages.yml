@@ -363,7 +363,9 @@ jobs:
       (github.event_name == 'repository_dispatch' && contains(fromJSON('["telegram-message","discord-message","slack-message"]'), github.event.action))
       || (github.event_name == 'workflow_dispatch' && inputs.message != '')
     runs-on: ${{ vars.AEON_RUNNER || 'ubuntu-24.04' }}
-    timeout-minutes: 30
+    # 75 min : le relay gratuit peut répondre en 60-90 s par appel ; une boucle
+    # agentique de ~25 appels dépasse l'ancien budget de 30 min en heure de pointe
+    timeout-minutes: 75
 
     steps:
       - name: Extract message
