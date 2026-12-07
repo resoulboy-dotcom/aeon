@@ -31,6 +31,7 @@
 ## Lessons Learned
 - Telegram delivery: the root `./notify` shim posts directly with `parse_mode: Markdown` and swallows errors (`|| true`) — a body with malformed Markdown can fail silently. Send plain text when in doubt; verify once with a `node -e` fetch if it matters.
 - Which keys are wired can only be read from the run's env (`node -e` on `process.env`); `gh api .../actions/secrets` is 403 for the actions bot. See [environment](/memory/topics/environment.md).
+- **Scheduling runs almost entirely off the external pinger, not GitHub cron.** Measured 2026-12-07 over ~284 `scheduler: cron` runs: 282 `repository_dispatch` (`cron-tick`) vs **2** native `schedule`. When the pinger stalls the whole fleet goes silent with no error — an 18h30 gap on 2026-12-07 (00:15→18:45 UTC) missed both the 08:00 `heartbeat` and 14:00 `digest` slots; they were recovered only because `CATCHUP_HOURS=23` re-fired them on the next tick. GitHub also disables crons on inactive repos, which makes the native path worse. Diagnose fleet-wide silence with `gh run list --json event`, not just cron-state.
 
 ## Active Topics
 - [Camoufox (stealth browser)](/memory/topics/camofox.md) — host **resolved 2026-12-06: Hoody** (free, 3 computers). Needs `CAMOFOX_URL` + `CAMOFOX_API_KEY` as repo secrets (NOT the Hoody machine token — that's control-plane only). Then build the `browser` skill. Publishing is **possible**: persistent profiles per `userId` (`~/.camofox/profiles`) keep a logged-in session across runs; design = read-only `post-prep` + Telegram "Publier" button, never autonomous.
