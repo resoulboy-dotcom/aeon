@@ -215,7 +215,11 @@ If nothing needs attention, log "HEARTBEAT_OK" (plus the overall status page ver
 **A bootstrapping / warming-up fleet counts as "nothing needs attention".** Still regenerate `docs/status.md` (verdict `🟢 OK`, warming-up note), log `HEARTBEAT_OK · STATUS_PAGE=OK (warming up)`, and **send no notification** — a fresh fork should be quiet, not a red alert. Warming-up skills are not "findings".
 
 If something needs attention:
-1. Write a single concise notification (grouped by priority as above) to a file such as `/tmp/heartbeat.md` and send it with `./notify -f /tmp/heartbeat.md`
+1. Write a single concise notification (grouped by priority as above) to a file such as `/tmp/heartbeat.md`, **gate it**, then send it.
+   ```
+   bash scripts/publish-gate.sh --skill heartbeat --file /tmp/heartbeat.md
+   ```
+   Exit `1` means the body pitched our own future work (a "decision qui t'appartient" / "next step" line) or linked something that does not resolve. Rewrite it as the plain observation — what failed, when, the measured number — and re-run the gate. An ambient heartbeat never needs a recommendation, so a gate failure here almost always means a recommendation crept in. Then `./notify -f /tmp/heartbeat.md`.
 2. Log the findings and actions taken to memory/logs/${today}.md (under the shared `### heartbeat` heading — see [Log](#log) — with a `mode: ambient` discriminator line)
 3. Log one line with the status-page verdict, e.g. `STATUS_PAGE=DEGRADED — wrote docs/status.md`
 
