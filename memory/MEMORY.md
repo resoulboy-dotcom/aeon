@@ -35,7 +35,7 @@
 - **Scheduling runs almost entirely off the external pinger, not GitHub cron.** Measured 2026-12-07 over ~284 `scheduler: cron` runs: 282 `repository_dispatch` (`cron-tick`) vs **2** native `schedule`. When the pinger stalls the whole fleet goes silent with no error — an 18h30 gap on 2026-12-07 (00:15→18:45 UTC) missed both the 08:00 `heartbeat` and 14:00 `digest` slots; they were recovered only because `CATCHUP_HOURS=23` re-fired them on the next tick. GitHub also disables crons on inactive repos, which makes the native path worse. Diagnose fleet-wide silence with `gh run list --json event`, not just cron-state.
 
 ## Standing Rules
-- **Channel policy (operator, 2026-12-07):** publish only what was actually **set up and executed** — no announcements of unbuilt capabilities, no unverified claims. Details: [channel policy](/memory/topics/channel-policy.md).
+- **Channel policy (operator, 2026-12-07, re-confirmed 3×):** publish only what was actually **set up and executed** — no announcements of unbuilt capabilities, no plans/roadmaps, no unverified claims. Only `digest` + `heartbeat` are enabled (95 config entries, both outward-posting skills disabled). Details: [channel policy](/memory/topics/channel-policy.md).
 
 ## Active Topics
 - [Channel publishing policy](/memory/topics/channel-policy.md) — only publish what exists and ran

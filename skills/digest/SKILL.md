@@ -104,6 +104,7 @@ Pool every candidate (web + RSS) and drop any that fails a single check:
 - **Pure speculation, hot take, or "X reacts to Y"?** Drop it. Keep things with a verifiable claim, named entity, number, release, or transaction.
 - **Already covered in the last 3 daily logs?** Check `memory/logs/` for entries from the last 3 days. If the same story (same headline subject, same primary actor) appears, drop the duplicate unless there's a material new development to report.
 - **Two sources telling the same story?** Keep one — prefer the primary source (announcement post, repo release, official filing) over the recap. A web hit and an RSS entry on the same event count as duplicates; keep the primary.
+- **Unverified specific?** Drop the item. This is the hard gate (operator policy, 2026-12-07 — see `memory/topics/channel-policy.md`): before an item survives, every specific it will carry — product/model name, version, price, CVE id, deadline, number — must be visible in the source text you actually fetched, and the URL you will publish must return `http=200`. A specific you cannot point to a line in the fetched body for is **not** "reported as unconfirmed": it is cut. Never invent, infer, or complete a plausible-looking model name, version number or URL slug. Checking a link with `curl -s -o /dev/null -w '%{http_code}'` is mandatory for each cited URL; `404`/`403`/`5xx` → drop the item, do not swap in a guessed URL.
 
 Target: ~5–8 survivors after this pass.
 
@@ -159,7 +160,8 @@ The grouped RSS layout stays **≤4000 chars**. Prefer the unified ranked format
 Before calling `./notify`, walk this checklist mentally:
 
 - [ ] Lead item is the most actionable one I have, not just the most dramatic.
-- [ ] Every link resolves to a real URL (no `[link]` placeholders, no truncated IDs).
+- [ ] Every link resolves to a real URL (no `[link]` placeholders, no truncated IDs) — **and you ran the HTTP check on it this run**.
+- [ ] Every specific (model/version name, price, CVE, deadline, number) appears verbatim in the fetched source body. No specific traced to a source → item is cut, not softened.
 - [ ] No item is paraphrasing a hot take — each has a verifiable underlying fact.
 - [ ] No two items are the same story under different angles (including a web hit + an RSS entry on the same event).
 - [ ] Char count under the limit for the chosen format (3000 unified / 4000 grouped RSS).
