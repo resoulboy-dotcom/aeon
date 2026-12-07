@@ -29,6 +29,7 @@
 |-------|------|-------|
 
 ## Lessons Learned
+- **The gateway has one provider: `hms` (100milionseek free relay).** `ANTHROPIC_API_KEY` and `CLAUDE_CODE_OAUTH_TOKEN` are unset, so `gateway.provider: auto` resolves to `cascade order: hms` alone. A slow relay therefore hangs **every** skill until the 1800 s harness timeout (exit 124), and the gateway deliberately won't fail over on 124. First hit 2026-12-07 18:45 (`heartbeat` died after 30 min; `digest` passed through the same relay 20 min earlier). Fix is operator-side and free: add a second provider key. Details: [environment](/memory/topics/environment.md).
 - Telegram delivery: the root `./notify` shim posts directly with `parse_mode: Markdown` and swallows errors (`|| true`) — a body with malformed Markdown can fail silently. Send plain text when in doubt; verify once with a `node -e` fetch if it matters.
 - Which keys are wired can only be read from the run's env (`node -e` on `process.env`); `gh api .../actions/secrets` is 403 for the actions bot. See [environment](/memory/topics/environment.md).
 - **Scheduling runs almost entirely off the external pinger, not GitHub cron.** Measured 2026-12-07 over ~284 `scheduler: cron` runs: 282 `repository_dispatch` (`cron-tick`) vs **2** native `schedule`. When the pinger stalls the whole fleet goes silent with no error — an 18h30 gap on 2026-12-07 (00:15→18:45 UTC) missed both the 08:00 `heartbeat` and 14:00 `digest` slots; they were recovered only because `CATCHUP_HOURS=23` re-fired them on the next tick. GitHub also disables crons on inactive repos, which makes the native path worse. Diagnose fleet-wide silence with `gh run list --json event`, not just cron-state.
@@ -41,6 +42,7 @@
 - [Coding capabilities](/memory/topics/coding-capabilities.md)
 
 ## Next Priorities
+- **Add a second gateway provider key** — the fleet currently depends on the single `hms` relay; one slow response hangs every skill. Free options: OpenRouter free tier, Bankr, Venice. Operator-side, no code change.
 - Configure notification channels: Telegram is the only live one (verified 2026-12-05); Discord/Slack unset.
 - `VERCEL_TOKEN` unset → `deploy-prototype` builds but never deploys live. `GH_GLOBAL` unset → no cross-repo/cross-instance work.
 - Operator has been told coding is available (3 paths); waiting on a first concrete brief.

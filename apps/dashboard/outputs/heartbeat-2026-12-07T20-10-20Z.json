@@ -1,0 +1,229 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "Heartbeat",
+        "description": "2 signaux (2026-12-07 20:01 UTC)"
+      },
+      "children": [
+        "h1",
+        "badgesRow",
+        "sep1",
+        "sec1",
+        "alert1",
+        "sec1stats",
+        "sec2",
+        "alert2",
+        "sep2",
+        "sec3",
+        "sec3text",
+        "sec3stats",
+        "digestProgress",
+        "sep3",
+        "sec4",
+        "sec4text",
+        "btn1"
+      ]
+    },
+    "h1": {
+      "type": "Heading",
+      "props": {
+        "text": "Heartbeat - 2 signaux (2026-12-07 20:01 UTC)",
+        "level": "h1"
+      }
+    },
+    "badgesRow": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "badge1",
+        "badge2"
+      ]
+    },
+    "badge1": {
+      "type": "Badge",
+      "props": {
+        "text": "gateway_timeout",
+        "variant": "destructive"
+      }
+    },
+    "badge2": {
+      "type": "Badge",
+      "props": {
+        "text": "unverifiable_claim",
+        "variant": "destructive"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "sec1": {
+      "type": "Heading",
+      "props": {
+        "text": "🟡 heartbeat a échoué à 19:15 UTC - timeout du gateway",
+        "level": "h3"
+      }
+    },
+    "alert1": {
+      "type": "Alert",
+      "props": {
+        "title": "Timeout du gateway",
+        "message": "Le dispatch de 18:45 a tourné 30 min puis a été tué au timeout de 1800 s. La cause n'est pas le skill mais la cascade : hms (100milionseek, le relais gratuit) est le seul provider câblé (ANTHROPIC_API_KEY et CLAUDE_CODE_OAUTH_TOKEN sont vides), il a accepté la requête puis n'a jamais répondu. digest est passé par le même chemin 20 min plus tôt sans problème → relais instable, pas route cassée. C'est le deuxième incident de point unique de défaillance aujourd'hui, après le trou de scheduler de 18 h 30.",
+        "type": "warning"
+      }
+    },
+    "sec1stats": {
+      "type": "Grid",
+      "props": {
+        "columns": 3,
+        "gap": "md"
+      },
+      "children": [
+        "stat1",
+        "stat2",
+        "stat3"
+      ]
+    },
+    "stat1": {
+      "type": "Stat",
+      "props": {
+        "label": "Durée dispatch",
+        "value": "30 min"
+      }
+    },
+    "stat2": {
+      "type": "Stat",
+      "props": {
+        "label": "Timeout",
+        "value": "1800 s"
+      }
+    },
+    "stat3": {
+      "type": "Stat",
+      "props": {
+        "label": "Incidents point unique aujourd'hui",
+        "value": "2"
+      }
+    },
+    "sec2": {
+      "type": "Heading",
+      "props": {
+        "text": "🟡 digest noté 2/5 - unverifiable_claim",
+        "level": "h3"
+      }
+    },
+    "alert2": {
+      "type": "Alert",
+      "props": {
+        "title": "digest noté 2/5",
+        "message": "Le digest de ce matin contient des spécifiques qui semblent inventés : noms de modèles improbables (« Gemini 4 Carbon/Argon », « Gemini 3.8 Flash »), URLs malformées (blog.github.com/ai-and-ml/…, theblock.co/news/ecosystems/…) et un CVE qui ne résout pas. Deuxième 2/5 consécutif (moyenne 3/6 runs) - ça touche la règle « jamais de claim non vérifié publié comme un fait ».",
+        "type": "warning"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "sec3": {
+      "type": "Heading",
+      "props": {
+        "text": "Rien d'autre",
+        "level": "h3"
+      }
+    },
+    "sec3text": {
+      "type": "Text",
+      "props": {
+        "text": "0 PR ouverte, 0 issue hors les 2 threads health: auto-filés, ticks scheduler revenus à la normale (toutes les 5 min depuis 18:45), pas de skill bloqué, digest à 75 % et 0 échec consécutif.",
+        "variant": "body"
+      }
+    },
+    "sec3stats": {
+      "type": "Grid",
+      "props": {
+        "columns": 2,
+        "gap": "md"
+      },
+      "children": [
+        "stat4",
+        "stat5",
+        "stat6",
+        "stat7"
+      ]
+    },
+    "stat4": {
+      "type": "Stat",
+      "props": {
+        "label": "PR ouvertes",
+        "value": "0"
+      }
+    },
+    "stat5": {
+      "type": "Stat",
+      "props": {
+        "label": "Issues (hors health:)",
+        "value": "0"
+      }
+    },
+    "stat6": {
+      "type": "Stat",
+      "props": {
+        "label": "Skills bloqués",
+        "value": "0"
+      }
+    },
+    "stat7": {
+      "type": "Stat",
+      "props": {
+        "label": "Échecs consécutifs digest",
+        "value": "0"
+      }
+    },
+    "digestProgress": {
+      "type": "Progress",
+      "props": {
+        "value": 75,
+        "max": 100,
+        "label": "digest"
+      }
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "sec4": {
+      "type": "Heading",
+      "props": {
+        "text": "Décision qui t'appartient",
+        "level": "h3"
+      }
+    },
+    "sec4text": {
+      "type": "Text",
+      "props": {
+        "text": "ajouter un second provider au gateway (une clé Anthropic, même gratuite) pour que le fleet ne dépende plus d'un seul relais. Coût : 0 € si tu restes sur un free tier ; le code de la cascade le prend déjà en charge, il suffit de poser le secret.",
+        "variant": "lead"
+      }
+    },
+    "btn1": {
+      "type": "Button",
+      "props": {
+        "label": "Ajouter un second provider au gateway",
+        "variant": "primary"
+      }
+    }
+  }
+}
