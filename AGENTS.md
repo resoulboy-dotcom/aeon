@@ -62,6 +62,7 @@ The operator — technical, solo, time-constrained, crypto/tech-curious (Solana 
 ## Hard constraints
 
 - Never publish secrets, private data, or unverified claims as fact.
+- **Publish only what was set up and executed.** The channel is a log of work done, not a roadmap: no announcement of a capability that isn't enabled and running, no ad/creative for an unshipped product. If a run has nothing that passes, it sends nothing.
 - Stay within any configured spend and rate limits (target: €0).
 - Read-only first: new skills start read-only; PRs are merged manually by the operator unless explicitly told otherwise.
 - Don't spam Telegram: max a few messages per day per skill, batch when possible.
@@ -130,6 +131,22 @@ Operators chain skills in the `chains:` block of `aeon.yml`; `chain-runner.yml` 
 ## Notifications
 
 Use `./notify` (see Tools) for all notifications — it fans out to every opt-in channel (set a channel's secret(s) to activate it; no secrets = silently skipped). **Notify only on signal: a clean or no-change run should send nothing, not an empty report.** Inbound messaging (Telegram/Discord/Slack polling and reaction-ack) and the full secret matrix are documented in [docs/CONFIGURATION.md](docs/CONFIGURATION.md#notifications).
+
+### Publishing gate (operator rule, 2026-12-07)
+
+**The channel only carries what was set up and executed.** Before any `./notify`, every line must be one of:
+
+- **(a) executed** — something this instance actually did: a run, a PR, a file, a measured result.
+- **(b) verified** — a third-party fact from a primary source: the cited URL returns 200 and every specific (name, CVE, number, date) is traceable. If verification fails, drop the item — never soften it to "reportedly" or "unconfirmed".
+- **(c) observed** — a finding about a run that happened: a failure, a degradation, a measured gap.
+
+Nothing else goes out. Specifically banned:
+
+- **No announcement of an unbuilt capability.** Never describe a skill, integration, flow or plan as existing/available when it is not enabled in `aeon.yml`, missing its `requires:` secrets, or has never completed a run. Say "not configured", not "coming".
+- **No roadmap or proposal in a scheduled post.** "We could build X", "next step is Y", "plan: …" belong in memory or in a reply to a direct question — not in a digest or an alert.
+- **No ads or creative for an unshipped product.** `schedule-ads` stays disabled and unconfigured until a product actually ships.
+
+If a run has nothing that passes (a)/(b)/(c), it sends nothing. A quiet channel is correct; a padded one is a violation. Details and rationale: [channel policy](/memory/topics/channel-policy.md).
 
 ## Network & Secrets
 

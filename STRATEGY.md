@@ -33,6 +33,7 @@ The operator — technical, solo, time-constrained, crypto/tech-curious (Solana 
 ## Hard constraints
 
 - Never publish secrets, private data, or unverified claims as fact.
+- **Publish only what was set up and executed.** The channel is a log of work done, not a roadmap: no announcement of a capability that isn't enabled and running, no ad/creative for an unshipped product. If a run has nothing that passes, it sends nothing.
 - Stay within any configured spend and rate limits (target: €0).
 - Read-only first: new skills start read-only; PRs are merged manually by the operator unless explicitly told otherwise.
 - Don't spam Telegram: max a few messages per day per skill, batch when possible.

@@ -219,6 +219,8 @@ If something needs attention:
 2. Log the findings and actions taken to memory/logs/${today}.md (under the shared `### heartbeat` heading — see [Log](#log) — with a `mode: ambient` discriminator line)
 3. Log one line with the status-page verdict, e.g. `STATUS_PAGE=DEGRADED — wrote docs/status.md`
 
+**Publishing gate (applies to the notification).** An ambient heartbeat notification carries **only observed facts**: a skill that failed, a run that hung, a measured gap, an issue that exists. Every line must be traceable to `memory/cron-state.json`, a log entry, or a `gh` result from this run. Do **not** add a recommendation section, a "next step", a roadmap item, or a pitch for a capability that isn't configured — that is an announcement, and the operator's rule bars announcements from the channel. If a decision is genuinely the operator's, state the *observation* that makes it visible and stop there; the operator asks follow-up questions if they want the options. See `CLAUDE.md` → Notifications → Publishing gate.
+
 ---
 
 ## Priority brief  (`${var}` = `brief` or `brief:<area>`)

@@ -2,7 +2,7 @@
 title: Channel publishing policy
 description: What may be published on the operator's channel — only work that was actually built and executed, never announcements of unimplemented things
 tags: [policy, publishing, telegram, digest, ads]
-timestamp: 2026-12-07T21:30:00Z
+timestamp: 2026-12-07T23:20:00Z
 ---
 
 # Channel publishing policy
@@ -26,6 +26,39 @@ Operator instruction, 2026-12-07 (Telegram, verbatim intent):
 4. **Ads / announcements follow the same bar.** No campaign, creative or announcement for a
    product that has not been implemented. `schedule-ads` stays disabled and unconfigured
    (no `config.yaml`, no `ADMANAGE_API_KEY`) — so zero ad announcements can go out today.
+
+## Enforcement (added same day)
+
+The rule was recorded but not enforced. On 2026-12-07 it was wired into the three places
+that actually gate output:
+
+| Where | What changed |
+|-------|--------------|
+| `CLAUDE.md` → Notifications → **Publishing gate** | Global bar every run reads: a line must be (a) executed, (b) verified against a 200 primary source, or (c) an observed run fact — else it doesn't go out. Bans unbuilt-capability announcements, roadmap/proposals in scheduled posts, and ads for unshipped products. |
+| `STRATEGY.md` → Hard constraints | Added the one-line rule so it is a hard constraint, not just a memory note. |
+| `skills/digest/SKILL.md` Phase 4 | Verification checklist item: every specific traces to the cited article with `http=200`; nothing advertises our own skills. `DIGEST_NOTHING_VERIFIED` = send nothing. |
+| `skills/heartbeat/SKILL.md` → Output | Ambient notifications carry **observed facts only** — no recommendation/roadmap section. |
+
+`AGENTS.md` is regenerated from `CLAUDE.md` + `STRATEGY.md` (`node scripts/gen-agents-md.js`),
+and CI (`ci-agents-md`) fails any drift — so non-Claude harnesses inherit the same gate.
+
+## Current state of "ads" (verified 2026-12-07)
+
+- `schedule-ads` → `enabled: false` in `aeon.yml`.
+- `skills/schedule-ads/config.yaml` does **not** exist (only the `.example.yaml` templates).
+- `ADMANAGE_API_KEY` → `UNSET` in the run env.
+- No `.admanage-state/`, no `.pending-admanage/`.
+
+Four independent locks ⇒ **no ad can be created, launched or announced from this instance.**
+Turning it on would require deliberately enabling the skill, adding a real config, and
+setting the key — at which point there must be an actually shipped product to advertise.
+
+## The one class that is *not* barred
+
+A reply to a **direct operator question** may discuss options, trade-offs and plans. The
+rule governs what we *publish unprompted* on the channel (digests, alerts, scheduled posts),
+not what we answer when asked. Explain freely in a reply; keep the channel's scheduled
+output to executed + verified facts.
 
 ## Why this exists
 

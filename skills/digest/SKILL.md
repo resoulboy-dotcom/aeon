@@ -161,11 +161,13 @@ Before calling `./notify`, walk this checklist mentally:
 - [ ] Lead item is the most actionable one I have, not just the most dramatic.
 - [ ] Every link resolves to a real URL (no `[link]` placeholders, no truncated IDs).
 - [ ] No item is paraphrasing a hot take — each has a verifiable underlying fact.
+- [ ] **Every specific is verified** (publishing gate, `CLAUDE.md` → Notifications): each named model/product/CVE/number/date traces to the cited article, and the cited URL returned `http=200` on this run. Anything that doesn't → **cut it**. Never soften to "reportedly".
+- [ ] **Nothing describes a capability of ours that isn't running.** The digest reports the world; it does not advertise Aeon skills, planned integrations or roadmaps.
 - [ ] No two items are the same story under different angles (including a web hit + an RSS entry on the same event).
 - [ ] Char count under the limit for the chosen format (3000 unified / 4000 grouped RSS).
 - [ ] No emoji slipped in. No corporate hedging ("could potentially", "it remains to be seen").
 
-If the digest fails any check, fix it before sending. If after filtering you have **fewer than 3 strong items**, do not pad — send a shorter "thin day" digest with whatever survived and a one-line note acknowledging it was a quiet news day. Do not invent or stretch.
+If the digest fails any check, fix it before sending. If after filtering you have **fewer than 3 strong items**, do not pad — send a shorter "thin day" digest with whatever survived and a one-line note acknowledging it was a quiet news day. Do not invent or stretch. If nothing survives verification, send **nothing** and log `DIGEST_NOTHING_VERIFIED`.
 
 ## Phase 5 — Send and log
 
