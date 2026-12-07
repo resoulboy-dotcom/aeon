@@ -172,6 +172,17 @@ If the digest fails any check, fix it before sending. If after filtering you hav
 ## Phase 5 — Send and log
 
 1. Write the digest body to a file (e.g. `/tmp/digest.md`) with the Write tool (not a shell redirect) and send it with `./notify -f /tmp/digest.md` (a long multi-line argv trips the sandbox; `-f` keeps it short).
+
+   **Gate it first — mechanically, not by eye.** Run:
+   ```
+   bash scripts/publish-gate.sh --skill digest --file /tmp/digest.md
+   ```
+   - exit `0` → safe to `./notify`.
+   - exit `1` → the gate prints which links did not return 2xx and which phrasing pitched our own work. **Drop those items and re-run the gate.** Do not soften a failed item to "reportedly" and do not remove the link to sneak it through — an item without a resolving primary source does not belong in the digest.
+   - If dropping the failures leaves fewer than 3 items, follow the thin-day rule: send what survived with a one-line quiet-day note, or send nothing and log `DIGEST_NOTHING_VERIFIED`.
+
+   The same gate also runs at delivery time (`scripts/notify-deliver.sh`), so a bypassed check drops the whole message rather than shipping it — but a dropped digest is a lost run, so gate it here first.
+
 2. Append to `memory/logs/${today}.md` under **one** `### digest` heading:
    ```
    ### digest (${var})

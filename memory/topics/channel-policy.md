@@ -2,7 +2,7 @@
 title: Channel publishing policy
 description: What may be published on the operator's channel — only work that was actually built and executed, never announcements of unimplemented things
 tags: [policy, publishing, telegram, digest, ads]
-timestamp: 2026-12-07T23:20:00Z
+timestamp: 2026-12-07T23:40:00Z
 ---
 
 # Channel publishing policy
@@ -41,6 +41,31 @@ that actually gate output:
 
 `AGENTS.md` is regenerated from `CLAUDE.md` + `STRATEGY.md` (`node scripts/gen-agents-md.js`),
 and CI (`ci-agents-md`) fails any drift — so non-Claude harnesses inherit the same gate.
+
+## Enforcement, second pass: mechanical (2026-12-07 23:40 UTC)
+
+The prose gate did not hold. The 20:01 UTC `heartbeat` — the **same run** that added the
+rule — still shipped a `**Décision qui t'appartient** : ajouter un second provider`
+paragraph, and the 19:08 `digest` shipped a link (`theblock.co`) that answers **403** to
+an anonymous probe. A rule a model can read is a rule a model can still violate, so the
+check is now code:
+
+| Piece | What it does |
+|---|---|
+| `scripts/publish-gate.mjs` | Two deterministic checks. **(1)** pitch/roadmap patterns (FR + EN): `décision qui t'appartient`, `prochaine étape`, `si tu dis oui`, `next step is`, `we could build`, `coming soon`, `bientôt disponible`… **(2)** every http(s) link must answer 2xx. `github.com` / `api.github.com` are skipped (auth-walled: a private run URL 404s anonymously). Exit 0 pass / 1 violations / 2 usage. |
+| `scripts/publish-gate.sh` | Thin wrapper so skills call one stable path. |
+| `scripts/notify-deliver.sh` | **The hard lock.** The gate runs inside the post-run delivery step, which the skill does not own: a failing payload is **dropped, never sent**, and an audit line `publish_gate_dropped` is written. `PUBLISH_GATE=0` is the operator escape hatch and logs its use. |
+| `skills/digest` Phase 5, `skills/heartbeat` Output | Gate-before-send step with the fix instructions (drop the item, never soften). |
+| `CLAUDE.md` → Publishing gate | One code block so every skill sees the command. |
+| `scripts/tests/test_publish_gate.sh` | 12 offline cases, in CI lane 4. |
+
+Verified against the two real payloads that shipped: the heartbeat body fails on
+`Décision qui t'appartient`, the digest body fails on `http 403 theblock.co`. Both would
+now be caught before send and blocked at delivery.
+
+**Deliberate limit:** the pattern list is narrow. It blocks *our own* pitch phrasing, not
+third-party news that mentions a roadmap ("la société a détaillé sa roadmap produit"
+passes — tested). Widening it would start censoring legitimate news.
 
 ## Current state of "ads" (verified 2026-12-07)
 
