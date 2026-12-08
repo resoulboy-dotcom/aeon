@@ -753,6 +753,12 @@ jobs:
           - If they want you to remember something, update memory/MEMORY.md.
           - For anything else, do your best and explain what you did.
 
+          You run on a SLOW shared gateway (every tool call costs 30-60 seconds) with a STRICT
+          turn budget of ${MSG_MAX_TURNS:-8} turns. Work accordingly:
+          - Batch your reads: one wide `ls`, one `cat` of several files, not ten separate calls.
+          - Do not explore beyond what the question needs.
+          - ALWAYS send your ./notify reply with the best answer you have BEFORE your last turn.
+            A partial answer sent early beats a perfect answer that never ships.
           Always send your response back via ./notify so the user sees it."
           # Unified execution: EVERY harness runs through harness-adapter's
           # run-harness, the same way aeon.yml runs a skill — one
@@ -815,10 +821,14 @@ jobs:
             # Fail soft: never leave the operator without a reply. When a
             # conversational run dies (timeout, cascade exhausted), send a short
             # Telegram notice through the bot directly BEFORE failing the step.
+            FAILTXT="⚠️ Run échoué (timeout ou gateway indisponible). Renvoie ta demande, découpe-la, ou lance un skill dédié (ex. run:digest)."
+            if grep -q "error_max_turns" "$HARNESS_ERR" 2>/dev/null; then
+              FAILTXT="⚠️ Budget de tours épuisé avant réponse (relay lent ce soir). Renvoie ta demande, plus ciblée si possible."
+            fi
             if [ -n "${TELEGRAM_BOT_TOKEN:-}" ] && [ -n "${TELEGRAM_CHAT_ID:-}" ]; then
               curl -sf -m 20 -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
                 -H "Content-Type: application/json" \
-                -d "$(jq -n --arg chat "$TELEGRAM_CHAT_ID" --arg txt "⚠️ Run échoué (timeout ou gateway indisponible). Renvoie ta demande, découpe-la, ou lance un skill dédié (ex. run:digest)." '{chat_id: $chat, text: $txt}')" >/dev/null || true
+                -d "$(jq -n --arg chat "$TELEGRAM_CHAT_ID" --arg txt "$FAILTXT" '{chat_id: $chat, text: $txt}')" >/dev/null || true
             fi
             exit 1
           fi
