@@ -40,3 +40,10 @@ plafond de tours, sans cache (5,4 M tokens/run), avec un overhead fixe de 3–4 
 - **Clé free-pi** promise par l'opérateur (moteur potentiellement 10× plus rapide) — à brancher
   dans `llm-gateway.sh` provider `hms` ou en variable `LLM_MODEL`/`HMS_MODEL`.
 - Rotation du token GitHub après chaque exposition dans un chat (procédure S1 : 2 min).
+
+## Addendum 2026-12-08 (après-midi) — moteur free-pi branché, objectif 2-4 min dépassé
+- **Nouveau moteur** : `api.freepi.ai/v1` (modèle `default` = deepseek-v4-flash-0731), auth = **session JWT free-pi** (valide jusqu'au 2027-03-07). Mesuré depuis le VPS : 3-4 s/appel, tool-calling OK, contexte 60k OK, max_tokens 32k OK.
+- **Le switch est 100 % config, zéro code** : secret repo `HMS_API_KEY` = JWT ; variables repo `HMS_BASE_URL`, `HMS_MODEL=default`, `HMS_MAX_TOKENS=32000` (passées au gateway par commit workflow) ; sur Hoody `LLM_BASE_URL/LLM_MODEL/LLM_MAX_TOKENS=2000` (modèle à reasoning : budget 700 → réponses vides).
+- **Résultat E2E mesuré** : même demande « liste tes skills » → **1 min 19 s success** (5 tours + fallback no-tools livré en secondes). Avant : 46 min.
+- **Clé ak_** : valide sur `inference.freepi.ai/v1/models`, mais l'endpoint de ce service répond pas (hang) — à retester plus tard ; si revive, remplacer le JWT par la clé ak_ (propre et durable).
+- **Entretien** : quand le JWT expirera (mars 2027) ou si free-pi dérive, remettre `HMS_BASE_URL` vide → retour automatique au relay 100milionseek (fallback documenté, doctrine une-clé respectée : un seul moteur actif à la fois).
