@@ -482,6 +482,9 @@ jobs:
           # harness's config (API keys). All land in the runner's ephemeral $HOME.
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           HMS_API_KEY: ${{ secrets.HMS_API_KEY }}
+          HMS_BASE_URL: ${{ vars.HMS_BASE_URL }}
+          HMS_MODEL: ${{ vars.HMS_MODEL }}
+          HMS_MAX_TOKENS: ${{ vars.HMS_MAX_TOKENS }}
           UNOROUTER_API_KEY: ${{ secrets.UNOROUTER_API_KEY }}
           POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
           CODEX_AUTH: ${{ secrets.CODEX_AUTH }}
@@ -535,6 +538,9 @@ jobs:
           BANKR_LLM_KEY: ${{ secrets.BANKR_LLM_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           HMS_API_KEY: ${{ secrets.HMS_API_KEY }}
+          HMS_BASE_URL: ${{ vars.HMS_BASE_URL }}
+          HMS_MODEL: ${{ vars.HMS_MODEL }}
+          HMS_MAX_TOKENS: ${{ vars.HMS_MAX_TOKENS }}
           UNOROUTER_API_KEY: ${{ secrets.UNOROUTER_API_KEY }}
           POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
           USEPOD_TOKEN: ${{ secrets.USEPOD_TOKEN }}
