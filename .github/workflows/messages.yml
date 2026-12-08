@@ -793,6 +793,7 @@ jobs:
           # Plafond de tours : le relay gratuit coûte 10-60 s par appel LLM ; sans ce cap,
           # une demande banale part en 40+ tours (5 M tokens, 45 min). 6 tours = réponse directe
           # ou quelques outils, soit 4-8 min. Ajustable via la variable de repo MSG_MAX_TURNS.
+          # OP-FIX-1 anchor — réparations vérifiées par scripts/operator-fixes-check.sh
           RH_ARGS+=(--max-turns "${MSG_MAX_TURNS:-6}")
           # Pass --mcp-config only when the preflight actually ENABLED MCP (every
           # referenced ${VAR} resolved) — MCP_FLAGS doubles as that gate.
@@ -844,6 +845,8 @@ jobs:
                    "${RH_ARGS[@]}" --no-tools --max-turns 2 --timeout 300 2>>"$HARNESS_ERR"); then
                 ANS=$(echo "$CLAUDE_OUTPUT" | jq -r '.result // empty' | head -c 3800)
                 if [ -n "$ANS" ] && [ -n "${TELEGRAM_BOT_TOKEN:-}" ] && [ -n "${TELEGRAM_CHAT_ID:-}" ]; then
+                  # OP-FIX-2: fallback sans contexte (session neuve, sans outils) → étiqueté.
+                  LABELED="⚠️ Réponse de secours générée SANS relecture des fichiers (budget épuisé). Renvoie ta demande plus courte pour une version complète.\n\n$ANS"
                   if curl -sf -m 20 -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
                        -H "Content-Type: application/json" \
                        -d "$(jq -n --arg chat "$TELEGRAM_CHAT_ID" --arg txt "$ANS" '{chat_id: $chat, text: $txt}')" >/dev/null; then
