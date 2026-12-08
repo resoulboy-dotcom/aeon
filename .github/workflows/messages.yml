@@ -769,6 +769,9 @@ jobs:
             and say so in one line.
           - ALWAYS send your ./notify reply with the best answer you have BEFORE your last turn.
             A partial answer sent early beats a perfect answer that never ships.
+          - You may call ./notify SEVERAL times: send a first usable answer as soon as you have one
+            (after at most ~6 tool calls), then a second ./notify with the completed work if you continue.
+            The user must never wait until the end to receive something.
           Always send your response back via ./notify so the user sees it."
           # Unified execution: EVERY harness runs through harness-adapter's
           # run-harness, the same way aeon.yml runs a skill — one
