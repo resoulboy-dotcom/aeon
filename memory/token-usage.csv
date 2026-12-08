@@ -11,3 +11,4 @@ date,skill,model,input_tokens,output_tokens,cache_read,cache_creation
 2026-12-06,digest,claude-sonnet-5-5,2695217,40470,0,0
 2026-12-07,digest,claude-sonnet-5-5,2391222,23582,0,0
 2026-12-07,heartbeat,claude-sonnet-5-5,1271603,23012,0,0
+2026-12-08,heartbeat,claude-sonnet-5-5,1931313,32596,0,0

@@ -1,0 +1,219 @@
+{
+  "root": "card",
+  "state": {},
+  "elements": {
+    "card": {
+      "type": "Card",
+      "props": {
+        "title": "⚠️ Heartbeat - scheduler muet, heartbeat 4 h en retard"
+      },
+      "children": [
+        "alert",
+        "sep1",
+        "consHeading",
+        "consText",
+        "recHeading",
+        "recText",
+        "sep2",
+        "etatHeading",
+        "etatStats",
+        "etatProgress",
+        "etatText",
+        "sep3",
+        "issHeading",
+        "iss1",
+        "iss2"
+      ]
+    },
+    "alert": {
+      "type": "Alert",
+      "props": {
+        "title": "Scheduler muet 5 h aujourd'hui",
+        "message": "07:05 → 12:05 UTC, aucun run (ni cron natif ni pinger externe).",
+        "type": "warning"
+      }
+    },
+    "sep1": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "consHeading": {
+      "type": "Heading",
+      "props": {
+        "text": "Conséquence mesurée",
+        "level": "h3"
+      }
+    },
+    "consText": {
+      "type": "Text",
+      "props": {
+        "text": "Le créneau 08:00 de heartbeat n'a pas été dispatché en live. Le tick de 12:05 l'a rattrapé via la fenêtre 23 h, donc ce heartbeat a démarré à 12:06 UTC - environ 4 h de retard. Aucun skill perdu.",
+        "variant": "body"
+      }
+    },
+    "recHeading": {
+      "type": "Heading",
+      "props": {
+        "text": "Récurrence, pas incident nouveau",
+        "level": "h3"
+      }
+    },
+    "recText": {
+      "type": "Text",
+      "props": {
+        "text": "C'est une récurrence du trou d'hier (18 h 30), pas un incident nouveau : hier les ticks étaient repartis toutes les 5 min, la cadence mesurée aujourd'hui est d'un tick toutes les 5 h. Les deux chemins (cron GitHub et pinger) ont échoué sur la même fenêtre, alors qu'hier le pinger tenait seul.",
+        "variant": "body"
+      }
+    },
+    "sep2": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "etatHeading": {
+      "type": "Heading",
+      "props": {
+        "text": "État des skills à 12:07 UTC",
+        "level": "h3"
+      }
+    },
+    "etatStats": {
+      "type": "Grid",
+      "props": {
+        "columns": 3,
+        "gap": "md"
+      },
+      "children": [
+        "statDigest",
+        "statHeartbeat",
+        "statEchecs"
+      ]
+    },
+    "statDigest": {
+      "type": "Stat",
+      "props": {
+        "label": "digest ✅",
+        "value": "75 %",
+        "delta": "dernier succès 2026-12-07 19:08",
+        "trend": "neutral"
+      }
+    },
+    "statHeartbeat": {
+      "type": "Stat",
+      "props": {
+        "label": "heartbeat ✅",
+        "value": "86 %",
+        "delta": "dernier succès 2026-12-07 20:10",
+        "trend": "neutral"
+      }
+    },
+    "statEchecs": {
+      "type": "Stat",
+      "props": {
+        "label": "échecs consécutifs",
+        "value": "0",
+        "trend": "neutral"
+      }
+    },
+    "etatProgress": {
+      "type": "Grid",
+      "props": {
+        "columns": 2,
+        "gap": "md"
+      },
+      "children": [
+        "progDigest",
+        "progHeartbeat"
+      ]
+    },
+    "progDigest": {
+      "type": "Progress",
+      "props": {
+        "value": 75,
+        "max": 100,
+        "label": "digest"
+      }
+    },
+    "progHeartbeat": {
+      "type": "Progress",
+      "props": {
+        "value": 86,
+        "max": 100,
+        "label": "heartbeat"
+      }
+    },
+    "etatText": {
+      "type": "Text",
+      "props": {
+        "text": "0 échec consécutif, aucun run bloqué.",
+        "variant": "muted"
+      }
+    },
+    "sep3": {
+      "type": "Separator",
+      "props": {
+        "orientation": "horizontal"
+      }
+    },
+    "issHeading": {
+      "type": "Heading",
+      "props": {
+        "text": "Issues ouvertes (2)",
+        "level": "h3"
+      }
+    },
+    "iss1": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "iss1Badge",
+        "iss1Text"
+      ]
+    },
+    "iss1Badge": {
+      "type": "Badge",
+      "props": {
+        "text": "#1",
+        "variant": "outline"
+      }
+    },
+    "iss1Text": {
+      "type": "Text",
+      "props": {
+        "text": "digest qualité - inchangée",
+        "variant": "body"
+      }
+    },
+    "iss2": {
+      "type": "Stack",
+      "props": {
+        "direction": "horizontal",
+        "gap": "sm"
+      },
+      "children": [
+        "iss2Badge",
+        "iss2Text"
+      ]
+    },
+    "iss2Badge": {
+      "type": "Badge",
+      "props": {
+        "text": "#2",
+        "variant": "outline"
+      }
+    },
+    "iss2Text": {
+      "type": "Text",
+      "props": {
+        "text": "heartbeat timeout du 07/12 - inchangée",
+        "variant": "body"
+      }
+    }
+  }
+}
