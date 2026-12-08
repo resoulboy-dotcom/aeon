@@ -46,4 +46,11 @@ plafond de tours, sans cache (5,4 M tokens/run), avec un overhead fixe de 3–4 
 - **Le switch est 100 % config, zéro code** : secret repo `HMS_API_KEY` = JWT ; variables repo `HMS_BASE_URL`, `HMS_MODEL=default`, `HMS_MAX_TOKENS=32000` (passées au gateway par commit workflow) ; sur Hoody `LLM_BASE_URL/LLM_MODEL/LLM_MAX_TOKENS=2000` (modèle à reasoning : budget 700 → réponses vides).
 - **Résultat E2E mesuré** : même demande « liste tes skills » → **1 min 19 s success** (5 tours + fallback no-tools livré en secondes). Avant : 46 min.
 - **Clé ak_** : valide sur `inference.freepi.ai/v1/models`, mais l'endpoint de ce service répond pas (hang) — à retester plus tard ; si revive, remplacer le JWT par la clé ak_ (propre et durable).
-- **Entretien** : quand le JWT expirera (mars 2027) ou si free-pi dérive, remettre `HMS_BASE_URL` vide → retour automatique au relay 100milionseek (fallback documenté, doctrine une-clé respectée : un seul moteur actif à la fois).
+- **Assurance dormante — décision opérateur : GARDER le relay 100milionseek** (zéro appel tant qu'inactif). Attention : la clé relay `hms-PeBw…` ne vit PLUS dans le système (remplacée par le JWT freepi partout) — sa seule copie est sur le dashboard 100milionseek.top.
+
+  **Procédure de retour au relay (si freepi meurt / JWT expiré, ~5 min)** :
+  1. Repo : secret `HMS_API_KEY` = la clé `hms-…` du dashboard 100milionseek ; variables `HMS_BASE_URL` = VIDER (le défaut du gateway est déjà l'endpoint 100milionseek), `HMS_MODEL=deepseek-v4.1-flash-free`, `HMS_MAX_TOKENS=65536`.
+  2. Hoody (`/etc/aeon-fast.env`) : `HMS_API_KEY=hms-…`, `LLM_BASE_URL=https://100milionseek.top/v1`, `LLM_MODEL=deepseek-v4.1-flash-free`, `LLM_MAX_TOKENS=700` (le relay n'est pas un modèle reasoning) ; `systemctl restart aeon-fast`.
+  3. Vérifier : `curl` 1 appel court depuis le VPS + un dispatch « ! » test.
+  Doctrine une-clé respectée : un seul moteur ACTIF à la fois, l'autre dort sur son dashboard.
+- **À retester à l'occasion** : `inference.freepi.ai` (clé ak_ valide, service en hang ce jour-là). S'il revient, remplacer le JWT par la clé ak_ (plus propre, pas de date d'expiration de session).
