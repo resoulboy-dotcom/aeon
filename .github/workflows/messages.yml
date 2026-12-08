@@ -827,7 +827,23 @@ jobs:
             # Telegram notice through the bot directly BEFORE failing the step.
             FAILTXT="⚠️ Run échoué (timeout ou gateway indisponible). Renvoie ta demande, découpe-la, ou lance un skill dédié (ex. run:digest)."
             if grep -q "error_max_turns" "$HARNESS_ERR" 2>/dev/null; then
-              FAILTXT="⚠️ Budget de tours épuisé avant réponse (relay lent ce soir). Renvoie ta demande, plus ciblée si possible."
+              # Dur guarantee: budget exhausted → one tool-free direct-answer call.
+              # A no-tools run cannot hit max_turns again (1 turn), so it always ships.
+              echo "::notice::max_turns hit — retrying once with --no-tools"
+              P2="$PROMPT"$'\n\nREPLY NOW, TEXT ONLY, no tools: answer the user message directly from everything you have already seen in this conversation, as completely as you can in one message.'
+              if CLAUDE_OUTPUT=$(echo "$P2" | bash "$RH" "$HARNESS" "${RH_MODEL_ARGS[@]}" \
+                   "${RH_ARGS[@]}" --no-tools --max-turns 2 --timeout 300 2>>"$HARNESS_ERR"); then
+                ANS=$(echo "$CLAUDE_OUTPUT" | jq -r '.result // empty' | head -c 3800)
+                if [ -n "$ANS" ] && [ -n "${TELEGRAM_BOT_TOKEN:-}" ] && [ -n "${TELEGRAM_CHAT_ID:-}" ]; then
+                  if curl -sf -m 20 -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+                       -H "Content-Type: application/json" \
+                       -d "$(jq -n --arg chat "$TELEGRAM_CHAT_ID" --arg txt "$ANS" '{chat_id: $chat, text: $txt}')" >/dev/null; then
+                    echo "Fallback tool-free reply delivered."
+                    exit 0
+                  fi
+                fi
+              fi
+              FAILTXT="⚠️ Budget de tours épuisé et la réponse directe de secours a échoué (relay indisponible). Renvoie ta demande, plus ciblée si possible."
             fi
             if [ -n "${TELEGRAM_BOT_TOKEN:-}" ] && [ -n "${TELEGRAM_CHAT_ID:-}" ]; then
               curl -sf -m 20 -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
