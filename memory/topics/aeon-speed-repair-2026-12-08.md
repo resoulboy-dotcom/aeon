@@ -54,3 +54,28 @@ plafond de tours, sans cache (5,4 M tokens/run), avec un overhead fixe de 3–4 
   3. Vérifier : `curl` 1 appel court depuis le VPS + un dispatch « ! » test.
   Doctrine une-clé respectée : un seul moteur ACTIF à la fois, l'autre dort sur son dashboard.
 - **À retester à l'occasion** : `inference.freepi.ai` (clé ak_ valide, service en hang ce jour-là). S'il revient, remplacer le JWT par la clé ak_ (plus propre, pas de date d'expiration de session).
+
+## Addendum 2026-12-08 (soir) — fin de la boucle « Unknown command / réponse partielle »
+Symptôme opérateur : `/skills` → « Unknown command » (route job) ; `! skills` → réponse partielle
+sans lecture de fichiers (fallback sans outils, session fraîche sans contexte) ; texte simple →
+renvoi vers `!` → **boucle fermée sans résultat**.
+
+Causes confirmées par boucle de test (RED→GREEN, `/tmp/test_loop.py` sur Hoody) :
+1. aucune commande slash locale n'existait côté bot ;
+2. plafond de tours (5) trop bas pour un vrai travail → fallback qui répond SANS avoir rien lu ;
+3. le menu Telegram ne listait rien → l'opérateur devinait les commandes.
+
+Corrections (toutes vérifiées) :
+- **Commandes locales instantanées** dans `aeon-fast.py` (`handle_local`) : `/help` (mode d'emploi),
+  `/skills` (lit aeon.yml en direct via raw.githubusercontent — zéro GitHub Actions, zéro LLM),
+  `/status` (5 derniers runs via API publique), `/ping`. `/digest` `/heartbeat` `/health` → mappés
+  sur `run:<skill>` dispatchés au worker (plus jamais « Unknown command »).
+- **Menu Telegram enregistré** (`setMyCommands`, ok:true) : help/skills/status/ping/digest/heartbeat visibles au « / ».
+- **MSG_MAX_TURNS=20** + consigne **multi-notify** dans le prompt : première réponse exploitable après
+  ~6 appels d'outils max, version complétée ensuite. Vérifié : run lourd complet **4 min 51 s success
+  sans toucher le plafond ni le fallback**.
+- Placeholder mis à jour : « réponse ~1-3 min. Raccourcis : /help /skills /status. »
+- SYSTEM prompt du fast-path interdit désormais d'envoyer l'utilisateur dans une consigne circulaire.
+
+Le fallback sans outils reste le dernier filet (réponse honnête « partielle »), mais n'est plus
+jamais le chemin normal d'une demande de liste.
