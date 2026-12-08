@@ -578,6 +578,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GH_GLOBAL || secrets.GITHUB_TOKEN }}
           GH_TOKEN: ${{ secrets.GH_GLOBAL || secrets.GITHUB_TOKEN }}
           MSG_TIMEOUT: ${{ vars.MSG_TIMEOUT }}
+          MSG_MAX_TURNS: ${{ vars.MSG_MAX_TURNS }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
@@ -770,6 +771,10 @@ jobs:
           # default 1500s (25 min) fits heavy asks under the job's 30-min cap.
           # The old hard-coded 600s silently killed detailed-summary requests.
           RH_ARGS=(--mode write --allowed-tools "$ALLOWED" --timeout "${MSG_TIMEOUT:-1500}")
+          # Plafond de tours : le relay gratuit coûte 10-60 s par appel LLM ; sans ce cap,
+          # une demande banale part en 40+ tours (5 M tokens, 45 min). 6 tours = réponse directe
+          # ou quelques outils, soit 4-8 min. Ajustable via la variable de repo MSG_MAX_TURNS.
+          RH_ARGS+=(--max-turns "${MSG_MAX_TURNS:-6}")
           # Pass --mcp-config only when the preflight actually ENABLED MCP (every
           # referenced ${VAR} resolved) — MCP_FLAGS doubles as that gate.
           # run-harness re-expands the config and translates it per harness; the
