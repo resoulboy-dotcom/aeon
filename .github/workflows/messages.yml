@@ -745,7 +745,9 @@ jobs:
 
           \"$MESSAGE\"
 
-          Read memory/MEMORY.md for context. Look at the available skills in skills/ to understand what you can do.
+          Only when the question genuinely needs them: read memory/MEMORY.md (context) or browse
+          skills/ (capabilities). For a direct question, answer directly — do not load context you
+          will not use.
 
           Interpret what the user wants and act on it:
           - If they want you to run a skill (e.g. \"write an article about X\", \"send me a digest\"), read that skill file and execute it.
