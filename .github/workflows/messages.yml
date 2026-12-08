@@ -757,6 +757,8 @@ jobs:
           turn budget of ${MSG_MAX_TURNS:-8} turns. Work accordingly:
           - Batch your reads: one wide `ls`, one `cat` of several files, not ten separate calls.
           - Do not explore beyond what the question needs.
+          - If a path or resource does not exist, do NOT hunt for it: answer from what you have
+            and say so in one line.
           - ALWAYS send your ./notify reply with the best answer you have BEFORE your last turn.
             A partial answer sent early beats a perfect answer that never ships.
           Always send your response back via ./notify so the user sees it."
