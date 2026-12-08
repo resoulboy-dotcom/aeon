@@ -79,3 +79,11 @@ Corrections (toutes vérifiées) :
 
 Le fallback sans outils reste le dernier filet (réponse honnête « partielle »), mais n'est plus
 jamais le chemin normal d'une demande de liste.
+
+## Addendum 2026-12-08 (nuit) — durcissement des 5 doutes (points 1,2,4,5,6)
+1. **#1 Anti-ré-écrasement** : `scripts/operator-fixes-check.sh` (via API Contents, anti-cache, `GH_TOKEN` optionnel) ROUGIT si le cap de tours, le multi-notify, le fallback étiqueté ou les variables HMS_* disparaissent de messages.yml. À lancer après toute mise à jour amont (`bash scripts/operator-fixes-check.sh; echo $?`).
+2. **#2 Fallback honnête** : la réponse de secours sans outils est désormais PRÉFIXÉE « ⚠️ Réponse de secours générée SANS relecture des fichiers » — plus jamais d'hallucination présentée comme une lecture.
+3. **#4 Parseur /skills** : `parse_skills()` pur (mono-ligne + BLOC), testable hors réseau. Il trouve 3 actifs (digest, heartbeat, **jsonrender** — que l'ancien regex manquait) sur 94. Boucle de test : `/tmp/test2.py` sur Hoody, 14/14 PASS.
+4. **#5 Vie privée** : le filet Pollinations anonyme est **DÉSACTIVÉ par défaut** (aucun texte d'utilisateur ne part chez un tiers anonyme) ; 3 tentatives relay à la place. Réactivation : `POLLINATIONS_FALLBACK=1` dans /etc/aeon-fast.env.
+5. **#6 Actions** : `verified_allowed:false` — ne restent autorisées que les actions GitHub-officielles + locales (foundry-rs n'est utilisé qu par des skills désactivés ; s'il faut un jour sc-audit, ajouter le motif dans l'UI Actions).
+Point #3 (JWT freepi / quota crédits / clé ak_ sur inference) : reste ouvert, dépend du service.
