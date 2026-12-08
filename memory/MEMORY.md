@@ -38,6 +38,7 @@
 - **Channel policy (operator, 2026-12-07):** publish only what was actually **set up and executed** — no announcements of unbuilt capabilities, no unverified claims, no roadmap in scheduled posts. **Enforced** 2026-12-07 in `CLAUDE.md` (Publishing gate), `STRATEGY.md` (hard constraint), and the notify steps of `digest` + `heartbeat` — not just noted. Ads: `schedule-ads` disabled + configless + keyless (4 locks) → nothing can be ad-launched or announced. Details: [channel policy](/memory/topics/channel-policy.md).
 
 ## Active Topics
+- [[aeon-architecture-et-depannage]] — DOCUMENT DE RÉFÉRENCE : comment ça marche, les 10 pannes historiques, playbook de diagnostic. Lire AVANT toute réparation.
 - [Channel publishing policy](/memory/topics/channel-policy.md) — only publish what exists and ran
 - [Camoufox (stealth browser)](/memory/topics/camofox.md) — host **resolved 2026-12-06: Hoody** (free, 3 computers). Needs `CAMOFOX_URL` + `CAMOFOX_API_KEY` as repo secrets (NOT the Hoody machine token — that's control-plane only). Then build the `browser` skill. Publishing is **possible**: persistent profiles per `userId` (`~/.camofox/profiles`) keep a logged-in session across runs; design = read-only `post-prep` + Telegram "Publier" button, never autonomous.
 - [Reading socials without a browser](/memory/topics/social-reading.md) — X single tweet + timeline via syndication/jina OK; Reddit/Bluesky/Insta need keys; X keyword search impossible (Nitter dead).
