@@ -148,6 +148,14 @@ Nothing else goes out. Specifically banned:
 
 If a run has nothing that passes (a)/(b)/(c), it sends nothing. A quiet channel is correct; a padded one is a violation. Details and rationale: [channel policy](/memory/topics/channel-policy.md).
 
+**This gate is enforced mechanically, not just documented.** Before calling `./notify` with a substantive body, run:
+
+```bash
+bash scripts/publish-gate.sh --skill <skill> --file <body.md>
+```
+
+Exit `0` = safe to send. Exit `1` = drop the offending items (a link that does not return 2xx is unverified; self-pitch/roadmap phrasing is an announcement) and re-run. The same check runs again inside `scripts/notify-deliver.sh` at send time, so a body that fails is **dropped rather than delivered** — a gate failure at delivery is a lost message, so gate it before sending. `PUBLISH_GATE=0` is an operator-only escape hatch and logs that it was used.
+
 ## Network & Secrets
 
 Each skill receives the API keys it declares in its `requires:` frontmatter — injected **directly into your environment** for the run. Bash egress is **not** blocked. The one catch: the Bash permission layer **blocks any command whose text contains a secret expansion** (`$XAI_API_KEY`, `${XAI_API_KEY}`) — it can't statically prove such a command is safe, so it refuses to run it. This is real (it's why older skills wrongly blamed a "sandbox"); the fix is to keep the secret off the command line. So:

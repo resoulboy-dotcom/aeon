@@ -74,6 +74,57 @@ DELIVERED=false
 TG_STATUS="not-configured"
 EMAIL_STATUS="not-configured"
 
+# --- publishing gate (operator rule 2026-12-07) -----------------------------
+# The channel carries only what was set up and executed. This is the mechanical
+# enforcement point: a payload whose body pitches our own future work, or whose
+# links do not resolve, is DROPPED here rather than sent. It lives in the
+# delivery step on purpose - a skill cannot skip it by forgetting to call the
+# checker, because the skill never owns this code path.
+#   PUBLISH_GATE=0        disable (escape hatch; the skip is logged)
+#   PUBLISH_GATE_URLS=0   pattern check only, no network
+# See CLAUDE.md -> Notifications -> Publishing gate, memory/topics/channel-policy.md.
+_GATE_MJS=""
+for _cand in "scripts/publish-gate.mjs" "$_HERE/publish-gate.mjs" "$_HERE/scripts/publish-gate.mjs"; do
+  [ -f "$_cand" ] && _GATE_MJS="$_cand" && break
+done
+if [ "${PUBLISH_GATE:-1}" = "0" ]; then
+  echo "notify-deliver: publishing gate DISABLED by PUBLISH_GATE=0 — payload not checked" >&2
+elif [ "${NOTIFY_DRY_RUN:-}" = "1" ]; then
+  # Tests run offline: check the pitch patterns, never the network.
+  if [ -n "$_GATE_MJS" ] && command -v node >/dev/null 2>&1; then
+    _GATE_BODY="$(mktemp)"; trap 'rm -f "$_GATE_BODY"' EXIT
+    printf '%s' "$MSG" > "$_GATE_BODY"
+    if ! _GATE_OUT=$(node "$_GATE_MJS" --skill "${SKILL_NAME:-notification}" --file "$_GATE_BODY" --no-url-check 2>&1); then
+      echo "notify-deliver: publishing gate FAIL — payload dropped, nothing sent" >&2
+      printf '%s\n' "$_GATE_OUT" >&2
+      exit 3
+    fi
+  fi
+elif [ -z "$_GATE_MJS" ] || ! command -v node >/dev/null 2>&1; then
+  echo "notify-deliver: publishing gate unavailable (no publish-gate.mjs / node) — payload not checked" >&2
+else
+  _GATE_BODY="$(mktemp)"; trap 'rm -f "$_GATE_BODY"' EXIT
+  printf '%s' "$MSG" > "$_GATE_BODY"
+  _GATE_ARGS=(--skill "${SKILL_NAME:-notification}" --file "$_GATE_BODY" --json --timeout 10 --soft-ok)
+  [ "${PUBLISH_GATE_URLS:-1}" = "0" ] && _GATE_ARGS+=(--no-url-check)
+  if _GATE_OUT=$(node "$_GATE_MJS" "${_GATE_ARGS[@]}" 2>&1); then
+    echo "notify-deliver: publishing gate PASS" >&2
+  else
+    echo "notify-deliver: publishing gate FAIL — payload dropped, nothing sent" >&2
+    printf '%s\n' "$_GATE_OUT" >&2
+    # Record it so a dropped send is visible in the run, not silent.
+    if command -v jq >/dev/null 2>&1; then
+      printf '%s' "$_GATE_OUT" | jq -c --arg skill "${SKILL_NAME:-}" --arg file "$(basename "$PAYLOAD")" \
+        '. + {event:"publish_gate_dropped", skill:$skill, payload:$file}' \
+        >> "${AEON_AUDIT_LOG:-$PENDING_DIR/audit.jsonl}" 2>/dev/null || true
+    fi
+    # Exit 3 (not 0): the message was NOT sent. The caller counts a non-zero
+    # result as undelivered and names it, so a dropped body can never look like a
+    # successful send in the run summary.
+    exit 3
+  fi
+fi
+
 # Per-skill Telegram reply target. Default ON. Dry-run writes a ledger only when
 # AEON_TG_THREADS_DIR is set, so existing tests do not touch memory/.
 TG_DIR=""
